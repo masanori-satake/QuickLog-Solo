@@ -23,6 +23,7 @@
 `settings.json` ファイルに使用されるスキーマです。ファイル全体が 1 つのオブジェクトとして構成されます。
 
 #### 構造ダイアグラム
+
 ```mermaid
 classDiagram
     class SettingsRoot {
@@ -47,6 +48,7 @@ classDiagram
 ```
 
 #### フィールド定義
+
 | プロパティ | 型 | 必須 | 説明 |
 | :--- | :--- | :---: | :--- |
 | `app` | string | ○ | アプリケーション識別子 (`"QuickLog-Solo"`) |
@@ -55,6 +57,7 @@ classDiagram
 | `entries` | array | ○ | 設定項目の配列 |
 
 #### 設定項目 (`entries`) の詳細
+
 | key | value の型 | 説明 |
 | :--- | :--- | :--- |
 | `theme` | string | テーマ設定 (`system`, `light`, `dark`) |
@@ -65,6 +68,7 @@ classDiagram
 | `alarms` | array | アラーム設定の配列 |
 
 #### アラーム設定 (`alarms`) の詳細
+
 | プロパティ | 型 | 必須 | 説明 |
 | :--- | :--- | :---: | :--- |
 | `id` | integer | - | 一意識別子 |
@@ -76,6 +80,7 @@ classDiagram
 | `requireConfirmation`| boolean | ○ | 実行前にユーザーの確認を求めるか |
 
 #### 日報設定 (`reportSettings`) の詳細
+
 | プロパティ | 型 | 必須 | 説明 |
 | :--- | :--- | :---: | :--- |
 | `format` | string | ○ | 出力フォーマット (`markdown`, `wiki`, `html`, `csv`, `text-plain`, `text-table`) |
@@ -91,6 +96,7 @@ classDiagram
 日ごとの履歴バックアップファイル (`YYYY-MM-DD.ndjson`) で使用されるスキーマです。1行に1つのオブジェクトが格納されます。
 
 #### 構造ダイアグラム
+
 ```mermaid
 classDiagram
     class HistoryEntry {
@@ -118,6 +124,7 @@ classDiagram
 ```
 
 #### 共通フィールド
+
 | プロパティ | 型 | 必須 | 説明 |
 | :--- | :--- | :---: | :--- |
 | `kind` | string | ○ | データ種別 (`"QuickLogSolo/History"`) |
@@ -127,6 +134,7 @@ classDiagram
 | `endTime` | number/null | - | 終了時刻 (UNIX タイムスタンプ、ミリ秒) |
 
 #### 種類別の追加フィールド
+
 | 種類 (`type`) | プロパティ | 型 | 説明 |
 | :--- | :--- | :--- | :--- |
 | **task** | `category` | string | **(必須)** カテゴリ名 |
@@ -143,6 +151,7 @@ classDiagram
 カテゴリのエクスポートやバックアップファイル (`categories.ndjson`) で使用されるスキーマです。
 
 #### 構造ダイアグラム
+
 ```mermaid
 classDiagram
     class CategoryItem {
@@ -163,6 +172,7 @@ classDiagram
 ```
 
 #### フィールド定義
+
 | プロパティ | 型 | 必須 | 説明 |
 | :--- | :--- | :---: | :--- |
 | `kind` | string | ○ | データ種別 (`"QuickLogSolo/Category"`) |

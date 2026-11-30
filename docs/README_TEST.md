@@ -4,10 +4,10 @@
 
 ## 1. テスト環境・方針
 
--   **テストランナー:** Jest
--   **エミュレーション:** jsdom (ブラウザ環境), fake-indexeddb (IndexedDB)
--   **テスト対象:** `js/logic.js` (ビジネスロジック), `js/db.js` (データアクセス), `js/backup.js` (バックアップ), `js/utils.js` (ユーティリティ) 等
--   **実行タイミング:** 開発時の手動実行（`npm test`）、およびコミット時の pre-commit フック（ローカル環境）による検証。PR 時は、GitHub Actions (`tests-and-lint.yml`) の `pull_request.paths` に含まれる対象パスを変更した場合にのみ実行されます（`docs/**` または `README.md` のみを変更する PR では起動しません）。
+- **テストランナー:** Jest
+- **エミュレーション:** jsdom (ブラウザ環境), fake-indexeddb (IndexedDB)
+- **テスト対象:** `js/logic.js` (ビジネスロジック), `js/db.js` (データアクセス), `js/backup.js` (バックアップ), `js/utils.js` (ユーティリティ) 等
+- **実行タイミング:** 開発時の手動実行（`npm test`）、およびコミット時の pre-commit フック（ローカル環境）による検証。PR 時は、GitHub Actions (`tests-and-lint.yml`) の `pull_request.paths` に含まれる対象パスを変更した場合にのみ実行されます（`docs/**` または `README.md` のみを変更する PR では起動しません）。
 
 ---
 
@@ -107,20 +107,23 @@
 
 UIの確認や特定の状態（長時間経過など）のテストを容易にするため、URLパラメータによる状態注入をサポートしています。
 
--   **タスクの強制開始:** `?test_cat=[カテゴリ名]&test_elapsed=[経過ミリ秒]`
--   **一時停止状態の再現:** `?test_cat=__IDLE__&test_resumable=[再開カテゴリ名]`
+- **タスクの強制開始:** `?test_cat=[カテゴリ名]&test_elapsed=[経過ミリ秒]`
+- **一時停止状態の再現:** `?test_cat=__IDLE__&test_resumable=[再開カテゴリ名]`
 
 例: `app.html?test_cat=🤝 会議&test_elapsed=3600000` (1時間経過した会議を表示)
 
 ## 4. テストの実行方法
 
 ### ユニットテスト (Jest)
+
 Node.js v24 環境で実行します。
+
 ```bash
 npm test
 ```
 
 ### E2Eテスト (Playwright)
+
 ※事前にローカルサーバー（Vite 等）を起動しておく必要があります（デフォルト: 8080ポート）。
 `npm run test:e2e` コマンドは、実行前に `scripts/generate_animation_registry.py` を呼び出し、アニメーションレジストリが最新の状態であることを保証します。
 
@@ -131,11 +134,13 @@ npm run test:e2e
 ```
 
 ### アニメーション評価テスト
+
 個々のアニメーションが品質基準（初期応答性、継続性、密度、変化量）を満たしているかを検証します。
 具体的には、以下のしきい値を基準としています：
 - **密度:** 平均アクティブドット数が 10 以上であること (`MIN_AVERAGE_DOTS: 10`)。
 - **変化量:** フレーム間のピクセル変化率が 0.01% 以上であること (`MIN_CHANGE_RATE: 0.0001`)。
 これにより、静止画のような動きの少ないアニメーションや、描画エラーによる空白画面を検知します。
+
 ```bash
 npm run test:animation-eval
 ```
@@ -154,6 +159,7 @@ npm run test:animation-eval
 ---
 
 ## 免責事項 (Disclaimer)
+
 本ソフトウェアは、個人によって開発されたオープンソース・プロジェクトであり、**無保証 (AS IS)** です。
 利用に際して生じたいかなる損害（データの消失、業務の中断、PCの不具合など、本ツールやドキュメントを利用したことによるすべての損害）について、開発者は一切の責任を負いません。
 MIT ライセンスの規定に基づき、「現状のまま」提供されるものとします。自己責任でご利用ください。
