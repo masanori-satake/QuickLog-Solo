@@ -56,7 +56,7 @@ For automatic updates and easy installation, get QuickLog-Solo directly from the
 ### 🛠️ Developer Release (Zip)
 To try the latest unreleased features:
 
-1. Download the release package (`QuickLog-Solo-v1.50.1.zip`) from the [GitHub Releases](https://github.com/masanori-satake/QuickLog-Solo/releases) page and extract it.
+1. Download the release package (`QuickLog-Solo-v1.50.2.zip`) from the [GitHub Releases](https://github.com/masanori-satake/QuickLog-Solo/releases) page and extract it.
 2. Open your browser's extensions page (`chrome://extensions` or `edge://extensions`).
 3. Enable **Developer mode**.
 4. Click **Load unpacked** and select the extracted directory.
