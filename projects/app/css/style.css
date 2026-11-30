@@ -2317,8 +2317,7 @@ body.theme-dark #alarms-tab #business-days-container .filter-chip[disabled] {
 
 /* Solo/Duo ストアアイコン行 */
 .solo-store-rows {
-    flex-direction: column;
-    flex-wrap: nowrap;
+    flex-flow: column nowrap;
     align-items: center;
 }
 
