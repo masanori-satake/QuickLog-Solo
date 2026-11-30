@@ -47,6 +47,7 @@ uses: masanori-satake/common-workflows/.github/workflows/base-release.yml@v1
 ## 2. QuickLog-Solo の現状（重要・固有事情）
 
 ### 既存ワークフロー（5本、すべて自前実装）
+
 - `tests-and-lint.yml`: Python 静的チェック（check_root_files / verify_project_policies / check_version / verify_version_impact / audit_production_dependencies）、ESLint、Stylelint、Jest（**tj-actions/changed-files による差分限定実行**、カバレッジは `ArtiomTr/jest-coverage-report-action@v2` で PR コメント）、E2E（Playwright + `python3 -m http.server 8080`）、アニメーション品質テスト。
 - `osv-scan.yml`: OSV-Scanner のみ（npm audit なし）。
 - `release_extension_packages.yml`: タグ `v*.*.*` push で `npm run build` → `releases/*.zip`（Chrome版・Dev版の2種）を draft Release にアップロードして公開。
@@ -55,6 +56,7 @@ uses: masanori-satake/common-workflows/.github/workflows/base-release.yml@v1
 - 自前 composite action `.github/actions/setup-and-install`（Node セットアップ + `npm ci` + 任意で Playwright）。
 
 ### ビルド・スクリプトの固有事情（ここが他 Solo と大きく異なる）
+
 - **`npm run build`** = `generate_png_icons.py` → `generate_animation_registry.py` → `check_version.py` → `create_package.py` → `vite build`。**単純な ZIP 化ではない。**
 - **`create_package.py`** が **2種の ZIP** を生成: `QuickLog-Solo-v{version}.zip`（Chrome/本番、devOnly アニメ除外）と `QuickLog-Solo-Dev-v{version}.zip`（Dev、manifest 名に "(Dev vX)" 付与・固定 key 追加・オレンジアイコン）。ZIP には `projects/app` + `shared/` + サブプロジェクト（animation-maker/category-editor/alarm-editor）を含む複雑な構成。
 - **バージョンの真実の源は `projects/app/version.json`**（`package.json` の version ではない箇所がある）。`create_package.py` は version.json を読む。一方 `package.json` にも version がある。**base-version-bump は `projects/app/manifest.json` を見る**が、QuickLog は **`manifest.chrome.json`** を使う（`manifest.json` が存在しない可能性）。ここは要確認・要調整。
