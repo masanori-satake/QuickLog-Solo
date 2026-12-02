@@ -58,6 +58,9 @@ export default {
     'solo-category-collaboration': 'Suporte a reuniões e aulas',
     'solo-category-developer': 'Para desenvolvedores',
     'solo-category-editor': 'Extensões do editor',
+    'solo-store-chrome-unpublished': 'Chrome Web Store: Não publicado',
+    'solo-aria-actionsboard-chrome-unpublished': 'ActionsBoard-Solo - Chrome Web Store: Não publicado',
+    'solo-aria-serviceroute-chrome-unpublished': 'ServiceRoute-Solo - Chrome Web Store: Não publicado',
 
     // Alarms Tab
     'business-days': 'Dias úteis',
