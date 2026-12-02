@@ -58,6 +58,9 @@ export default {
     'solo-category-collaboration': '회의/수업 지원',
     'solo-category-developer': '개발자용',
     'solo-category-editor': '편집기 확장',
+    'solo-store-chrome-unpublished': 'Chrome Web Store: 게시되지 않음',
+    'solo-aria-actionsboard-chrome-unpublished': 'ActionsBoard-Solo - Chrome Web Store: 게시되지 않음',
+    'solo-aria-serviceroute-chrome-unpublished': 'ServiceRoute-Solo - Chrome Web Store: 게시되지 않음',
 
     // Alarms Tab
     'business-days': '영업일',

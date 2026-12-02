@@ -58,6 +58,9 @@ export default {
     'solo-category-collaboration': '会议/课堂支持',
     'solo-category-developer': '开发者工具',
     'solo-category-editor': '编辑器扩展',
+    'solo-store-chrome-unpublished': 'Chrome Web Store：未发布',
+    'solo-aria-actionsboard-chrome-unpublished': 'ActionsBoard-Solo - Chrome Web Store：未发布',
+    'solo-aria-serviceroute-chrome-unpublished': 'ServiceRoute-Solo - Chrome Web Store：未发布',
 
     // Alarms Tab
     'business-days': '工作日',

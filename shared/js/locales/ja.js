@@ -32,6 +32,9 @@ export default {
     'solo-category-collaboration': '会議/授業支援',
     'solo-category-developer': '開発者向け',
     'solo-category-editor': 'エディタ拡張',
+    'solo-store-chrome-unpublished': 'Chrome Web Store: 未公開',
+    'solo-aria-actionsboard-chrome-unpublished': 'ActionsBoard-Solo - Chrome Web Store: 未公開',
+    'solo-aria-serviceroute-chrome-unpublished': 'ServiceRoute-Solo - Chrome Web Store: 未公開',
 
     // Alarms Tab
     'business-days': '稼働曜日',
