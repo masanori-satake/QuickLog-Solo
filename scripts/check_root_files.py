@@ -23,6 +23,7 @@ ALLOWED_ROOT_ITEMS = {
     "package.json",
     "playwright.config.js",
     "scripts",
+    "store-listing",
     "projects",
     "shared",
     "tests",

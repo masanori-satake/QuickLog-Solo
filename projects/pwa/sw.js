@@ -1,4 +1,4 @@
-const CACHE_NAME = 'quicklog-pwa-v1.50.8';
+const CACHE_NAME = 'quicklog-pwa-v1.50.9';
 
 const STATIC_ASSETS = [
     './',
