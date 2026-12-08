@@ -3182,16 +3182,14 @@ async function launchOrFocusTab(localPath, fallbackUrl, params, windowName) {
 }
 
 /**
- * Helper to launch editor with standard parameters (language, theme, from: 'app').
+ * Helper to launch editor with standard parameters (theme, from: 'app').
  * @param {string} localPath - Path inside Chrome Extension.
  * @param {string} fallbackUrl - Relative/absolute path on standard web.
  * @param {string} windowName - Target window name.
  */
 function launchEditor(localPath, fallbackUrl, windowName) {
-    const lang = getLanguage();
     const resolvedTheme = document.body.classList.contains('theme-dark') ? 'dark' : 'light';
     const params = {
-        lang,
         theme: resolvedTheme,
         from: 'app',
     };
@@ -4356,13 +4354,12 @@ function setupEventListeners() {
         if (typeof chrome === 'undefined' || !chrome.runtime || !chrome.runtime.id) {
             return;
         }
-        const lang = getLanguage();
         const resolvedTheme = document.body.classList.contains('theme-dark') ? 'dark' : 'light';
 
         launchOrFocusTab(
             'projects/animation-maker/index.html',
             '../animation-maker/index.html',
-            { lang, theme: resolvedTheme },
+            { theme: resolvedTheme },
             'quicklog_animation_maker'
         );
     });

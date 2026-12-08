@@ -1,5 +1,15 @@
 # Changelog
 
+## [1.51.3] - 2026-12-09
+
+### English
+
+- Fixed the remaining `lang=` hand-off when launching the linked editors from the extension, which the E2E tests caught. Added the `actions: read` permission to the GitHub Pages deploy workflow so the deploy step can look up the uploaded artifact.
+
+### 日本語
+
+- 拡張機能から連携エディタを開くときに残っていた `lang=` の受け渡しを削除しました（E2Eテストで検出）。GitHub Pagesデプロイワークフローに `actions: read` 権限を追加し、デプロイ手順がアップロード済みアーティファクトを参照できるようにしました。
+
 ## [1.51.2] - 2026-12-08
 
 ### English
