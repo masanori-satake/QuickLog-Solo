@@ -12,22 +12,10 @@ export default class AuraCharge extends AnimationBase {
         name: {
             en: "Aura Charge & Particle Spark",
             ja: "オーラチャージ",
-            de: "Aura-Aufladung & Partikelfunken",
-            es: "Carga de aura y chispas de partículas",
-            fr: "Charge d'aura et étincelles de particules",
-            pt: "Carga de aura e faíscas de partículas",
-            ko: "아우라 차지 & 파티클 스파크",
-            zh: "气场充电与粒子火花"
         },
         description: {
             en: "A dark silhouette powers up in the center. A cyan pixel orb pulses while sparks emit diagonally and fade out.",
             ja: "暗い人影がエネルギーを充填。手元の青い光が脈動し、四角いスパーク粒子が斜め外側へ飛び散ります。",
-            de: "Eine dunkle Silhouette lädt sich im Zentrum auf. Eine cyanfarbene Pixel-Kugel pulsiert, während Funken diagonal emittiert werden und verblassen.",
-            es: "Una silueta oscura se carga de energía en el centro. Una orbe de píxeles cian pulsa mientras las chispas se emiten diagonalmente y se desvanecen.",
-            fr: "Une silhouette sombre se charge en énergie au centre. Un orbe de pixels cyan pulse tandis que des étincelles sont émises en diagonale et s'estompent.",
-            pt: "Uma silhueta escura se carrega de energia no centro. Uma órbita de pixels ciano pulsa enquanto faíscas são emitidas diagonalmente e desaparecem.",
-            ko: "어두운 실루엣이 중앙에서 기를 모읍니다. 시안색 픽셀 구체가 진동하며 대각선으로 스파크가 튀고 사라집니다.",
-            zh: "一个黑暗的剪影在中心充电。一个青色的像素球体脉动，同时火花向对角线发射并淡出。"
         },
         author: "QuickLog-Solo",
         devOnly: true,

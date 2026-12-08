@@ -11,22 +11,10 @@ export default class DigitalRain extends AnimationBase {
         name: {
             en: "Digital Rain",
             ja: "デジタル・レイン",
-            de: "Digitaler Regen",
-            es: "Lluvia digital",
-            fr: "Pluie numérique",
-            pt: "Chuva digital",
-            ko: "디지털 레인",
-            zh: "数字雨"
         },
         description: {
             en: "Falling code effect inspired by science fiction.",
             ja: "SF映画を彷彿とさせる、コードが降り注ぐエフェクトです。",
-            de: "Fallender Code-Effekt, inspiriert von Science-Fiction.",
-            es: "Efecto de código cayendo inspirado en la ciencia ficción.",
-            fr: "Effet de code tombant inspiré de la science-fiction.",
-            pt: "Efeito de código caindo inspirado na ficção científica.",
-            ko: "SF 영화에서 영감을 받은 떨어지는 코드 효과입니다.",
-            zh: "受科幻电影启发的代码雨效果。"
         },
         author: "QuickLog-Solo"
     };

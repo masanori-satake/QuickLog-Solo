@@ -12,22 +12,10 @@ export default class SnowFall extends AnimationBase {
         name: {
             en: "Falling Snow",
             ja: "降雪",
-            de: "Schneefall",
-            es: "Nieve cayendo",
-            fr: "Chute de neige",
-            pt: "Queda de neve",
-            ko: "내리는 눈",
-            zh: "降雪"
         },
         description: {
             en: "A peaceful snow scene featuring distant small snowflakes and detailed foreground crystal snowflakes falling gently.",
             ja: "遠くの小さめの雪と、ドット表示でも映える複数の雪の結晶が少しずつ速度を違えてゆっくりとフワフワ降るアニメーションです。",
-            de: "Eine friedliche Schneeszene mit kleinen Schneeflocken im Hintergrund und detaillierten Kristall-Schneeflocken im Vordergrund.",
-            es: "Una pacífica escena de nieve con pequeños copos de nieve lejanos y detallados cristales en primer plano.",
-            fr: "Une scène de neige paisible avec de petits flocons lointains et des cristaux détaillés au premier plan.",
-            pt: "Uma cena de neve tranquila com pequenos flocos ao fundo e cristais detalhados em primeiro plano.",
-            ko: "고요한 눈 내리는 풍경으로, 멀리 작은 눈송이와 가까이 다채로운 눈 결정체가 부드럽게 떨어집니다.",
-            zh: "宁静的雪景，远处的细雪与近处精致的雪花晶体在缓缓飘落。"
         },
         author: "QuickLog-Solo",
         rewindable: true

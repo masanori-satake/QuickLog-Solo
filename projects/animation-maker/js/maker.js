@@ -106,7 +106,6 @@ const state = {
 // DOM Elements
 const elements = {
     themeToggle: document.getElementById('theme-toggle'),
-    langSelect: document.getElementById('lang-select-maker'),
     animationList: document.getElementById('animation-list'),
     addAnimBtn: document.getElementById('add-anim-btn'),
 
@@ -325,7 +324,7 @@ function applyTheme() {
 function setupLanguage() {
     const urlParams = new URLSearchParams(window.location.search);
     const langParam = urlParams.get('lang');
-    const prefixes = ['ja', 'de', 'es', 'fr', 'pt', 'ko', 'zh', 'en'];
+    const prefixes = ['ja', 'en'];
     let matched = 'en';
 
     if (langParam && prefixes.includes(langParam)) {
@@ -341,7 +340,6 @@ function setupLanguage() {
     }
 
     state.currentLang = matched;
-    elements.langSelect.value = matched;
     updateTranslations();
 }
 
@@ -1771,15 +1769,6 @@ function setupEventListeners() {
         if (menu && !menu.contains(e.target)) {
             menu.remove();
         }
-    });
-
-    elements.langSelect.addEventListener('change', (e) => {
-        state.currentLang = e.target.value;
-        const url = new URL(window.location);
-        url.searchParams.set('lang', state.currentLang);
-        window.history.replaceState({}, '', url);
-        updateTranslations();
-        updateBoundaryLines();
     });
 
     elements.themeToggle.addEventListener('change', () => {

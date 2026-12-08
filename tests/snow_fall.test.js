@@ -7,13 +7,13 @@ describe('SnowFall Animation Module', () => {
         anim = new SnowFall();
     });
 
-    test('metadata contains required fields for 8 supported languages', () => {
+    test('metadata contains required fields for Japanese and English', () => {
         expect(SnowFall.metadata).toBeDefined();
         expect(SnowFall.metadata.specVersion).toBe('1.0');
         expect(SnowFall.metadata.author).toBe('QuickLog-Solo');
         expect(SnowFall.metadata.rewindable).toBe(true);
 
-        const locales = ['en', 'ja', 'de', 'es', 'fr', 'pt', 'ko', 'zh'];
+        const locales = ['en', 'ja'];
         locales.forEach(loc => {
             expect(SnowFall.metadata.name[loc]).toBeDefined();
             expect(typeof SnowFall.metadata.name[loc]).toBe('string');

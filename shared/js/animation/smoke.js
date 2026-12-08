@@ -11,22 +11,10 @@ export default class Smoke extends AnimationBase {
         name: {
             en: "Smoke",
             ja: "けむり",
-            de: "Rauch",
-            es: "Humo",
-            fr: "Fumée",
-            pt: "Fumaça",
-            ko: "연기",
-            zh: "烟雾"
         },
         description: {
             en: "Gentle swaying smoke from an incense stick.",
             ja: "お線香から立ち上る、ゆったりと揺らめく煙のアニメーションです。",
-            de: "Sanft schwankender Rauch von einem Räucherstäbchen.",
-            es: "Humo suave que se balancea desde una varita de incienso.",
-            fr: "Douce fumée oscillante provenant d'un bâton d'encens.",
-            pt: "Fumaça suave oscilando de um incenso.",
-            ko: "향불에서 피어오르는 부드럽게 일렁이는 연기입니다。",
-            zh: "线香散发出的轻轻摇曳的烟雾。"
         },
         author: "QuickLog-Solo"
     };

@@ -26,7 +26,6 @@ import {
     SETTING_KEY_PAUSE_ANIMATION,
     SETTING_KEY_PAUSE_THEME,
     SETTING_KEY_ALWAYS_ON_TOP,
-    SETTING_KEY_LANGUAGE,
     SETTING_KEY_REPORT_SETTINGS,
     SETTING_KEY_TIMER_HEIGHT,
     SETTING_KEY_CATEGORY_LAYOUT,
@@ -138,7 +137,6 @@ const ID_FONT_WEIGHT_SELECT = 'font-weight-select';
 const ID_ANIMATION_SELECT = 'animation-select';
 const ID_PAUSE_ANIMATION_SELECT = 'pause-animation-select';
 const ID_PAUSE_THEME_PALETTE = 'pause-theme-palette';
-const ID_LANGUAGE_SELECT = 'language-select';
 const ID_TIMER_HEIGHT_SELECT = 'timer-height-select';
 const ID_CATEGORY_LAYOUT_SELECT = 'category-layout-select';
 const ID_CATEGORY_LIST = 'category-list';
@@ -597,7 +595,7 @@ const FONTS = [
     {
         name: 'Roboto / Noto Sans JP',
         value: "'Roboto', 'Noto Sans JP', 'Noto Sans KR', 'Noto Sans SC', 'Noto Sans Symbols', sans-serif",
-        lang: ['ja', 'en', 'de', 'es', 'fr', 'pt'],
+        lang: ['ja', 'en'],
     },
     {
         name: 'Dela Gothic One',
@@ -610,39 +608,29 @@ const FONTS = [
         lang: ['ja'],
     },
     {
-        name: 'Roboto / Noto Sans KR',
-        value: "'Roboto', 'Noto Sans KR', 'Noto Sans JP', 'Noto Sans SC', 'Noto Sans Symbols', sans-serif",
-        lang: ['ko'],
-    },
-    {
-        name: 'Roboto / Noto Sans SC',
-        value: "'Roboto', 'Noto Sans SC', 'Noto Sans JP', 'Noto Sans KR', 'Noto Sans Symbols', sans-serif",
-        lang: ['zh'],
-    },
-    {
         name: 'Inter',
         value: "'Inter', 'Noto Sans JP', 'Noto Sans KR', 'Noto Sans SC', 'Noto Sans Symbols', sans-serif",
-        lang: ['ja', 'en', 'de', 'es', 'fr', 'pt', 'ko', 'zh'],
+        lang: ['ja', 'en'],
     },
     {
         name: 'Montserrat',
         value: "'Montserrat', 'Noto Sans JP', 'Noto Sans KR', 'Noto Sans SC', 'Noto Sans Symbols', sans-serif",
-        lang: ['ja', 'en', 'de', 'es', 'fr', 'pt', 'ko', 'zh'],
+        lang: ['ja', 'en'],
     },
     {
         name: 'Open Sans',
         value: "'Open Sans', 'Noto Sans JP', 'Noto Sans KR', 'Noto Sans SC', 'Noto Sans Symbols', sans-serif",
-        lang: ['ja', 'en', 'de', 'es', 'fr', 'pt', 'ko', 'zh'],
+        lang: ['ja', 'en'],
     },
     {
         name: 'Ubuntu',
         value: "'Ubuntu', 'Noto Sans JP', 'Noto Sans KR', 'Noto Sans SC', 'Noto Sans Symbols', sans-serif",
-        lang: ['ja', 'en', 'de', 'es', 'fr', 'pt', 'ko', 'zh'],
+        lang: ['ja', 'en'],
     },
     {
         name: 'font-system',
         value: 'system-ui, -apple-system, "Noto Sans Symbols", sans-serif',
-        lang: ['ja', 'en', 'de', 'es', 'fr', 'pt', 'ko', 'zh'],
+        lang: ['ja', 'en'],
     },
 ];
 
@@ -1605,8 +1593,7 @@ async function syncState() {
     }
     activeTask = state.activeTask;
 
-    const lang = state.language || 'auto';
-    setLanguage(lang);
+    setLanguage();
     applyLanguage();
     updateBackupUI();
 
@@ -1628,9 +1615,6 @@ async function syncState() {
     const seasonal = getSeasonalPauseDefaults();
     currentPauseAnimation = state.pauseAnimation || seasonal.pauseAnimation;
     currentPauseTheme = state.pauseTheme || seasonal.pauseTheme;
-
-    const langSelect = getEl(ID_LANGUAGE_SELECT);
-    if (langSelect) langSelect.value = state.language || 'auto';
 
     // Apply report settings
     if (state.reportSettings) {
@@ -1654,7 +1638,7 @@ async function syncState() {
     updateFontSelect();
 
     // Ensure the selected font is valid for the current language, or fallback
-    const currentLang = lang === 'auto' ? detectBrowserLanguage() : lang;
+    const currentLang = detectBrowserLanguage();
     const filteredFonts = FONTS.filter((f) => f.lang.includes(currentLang));
     const fontToApply = filteredFonts.some((f) => f.value === state.font) ? state.font : filteredFonts[0].value;
     applyFont(fontToApply);
@@ -4465,24 +4449,6 @@ function setupEventListeners() {
     };
 
     // Settings listeners
-    getEl(ID_LANGUAGE_SELECT)?.addEventListener('change', async (e) => {
-        const lang = e.target.value;
-        await dbPut(STORE_SETTINGS, { key: SETTING_KEY_LANGUAGE, value: lang });
-        setLanguage(lang);
-        applyLanguage();
-        updateBackupUI();
-
-        // Update selectors based on the new language
-        await updateAnimationSelect();
-        updateFontSelect();
-        // Save the font change if updateFontSelect had to fallback
-        const newFontValue = getEl(ID_FONT_SELECT).value;
-        await dbPut(STORE_SETTINGS, { key: SETTING_KEY_FONT, value: newFontValue });
-
-        await updateUI();
-        broadcastSync();
-    });
-
     getEl(ID_THEME_SELECT)?.addEventListener('change', async (e) => {
         const theme = e.target.value;
         await dbPut(STORE_SETTINGS, { key: SETTING_KEY_THEME, value: theme });
