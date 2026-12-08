@@ -21,7 +21,7 @@ test.describe('Robustness and Persistence', () => {
 
     await page.click('#cta-editor-link');
     await page.waitForURL(/category-editor\//);
-    await expect(page.locator('[data-i18n="category-editor-title"]')).toHaveText(/QL-Category Editor|業務カテゴリ・エディタ/);
+    await expect(page.locator('[data-i18n="category-editor-title"]')).toHaveText(/Business Category Editor|業務カテゴリ・エディタ/);
 
     await page.click('.back-link');
     await page.waitForURL(/web\//);
