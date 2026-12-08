@@ -1,5 +1,15 @@
 # Changelog
 
+## [1.51.2] - 2026-12-08
+
+### English
+
+- Rewrote the README so English and Japanese cover the same sections in full (overview, key features, privacy and security, Chromebook and offline use, installation, usage, data storage location and risks, customization, related projects, developer information, disclaimer), and added the standard Language / 言語 switcher. Wording about the display language now states Japanese and English only. No behaviour change.
+
+### 日本語
+
+- README の英語と日本語が同じ節を全文で扱う形に書き直し（概要、主な機能、プライバシーとセキュリティ、Chromebook とオフライン環境、インストール、使い方、データの保存場所とリスク、カスタマイズ、関連プロジェクト、開発者向け情報、免責事項）、シリーズ標準の言語切替（Language / 言語）を追加しました。表示言語の説明は日本語と英語のみに合わせています。動作の変更はありません。
+
 ## [1.51.1] - 2026-12-08
 
 ### English
