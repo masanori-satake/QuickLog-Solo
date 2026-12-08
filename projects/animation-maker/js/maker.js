@@ -937,7 +937,11 @@ function showItemMenu(e, id) {
     delBtn.onclick = async (event) => {
         event.stopPropagation();
         menu.remove();
-        if (confirm(state.getMsg('confirm-delete-custom-anim').replace('{name}', state.customAnimations[id].name))) {
+        if (
+            await showConfirm(
+                state.getMsg('confirm-delete-custom-anim').replace('{name}', state.customAnimations[id].name)
+            )
+        ) {
             await deleteAnimation(id);
         }
     };
