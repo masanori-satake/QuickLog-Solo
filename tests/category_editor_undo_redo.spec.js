@@ -31,8 +31,9 @@ test.describe('Category Editor Undo/Redo', () => {
 
     // Select and delete the first item
     await items.nth(0).click();
-    page.on('dialog', dialog => dialog.accept());
     await page.click('#delete-selected-btn');
+    // 自前確認ダイアログで OK を押す
+    await page.click('#confirm-ok-btn');
     await expect(items).toHaveCount(initialCount - 1);
 
     // Undo deletion
@@ -159,8 +160,9 @@ test.describe('Category Editor Undo/Redo', () => {
     const items = page.locator('.category-item');
     const initialCount = await items.count();
 
-    page.on('dialog', dialog => dialog.accept());
     await page.click('#clear-all-btn');
+    // 自前確認ダイアログで OK を押す
+    await page.click('#confirm-ok-btn');
     await expect(items).toHaveCount(0);
 
     await page.click('#undo-btn');
