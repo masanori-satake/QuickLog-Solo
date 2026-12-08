@@ -6,7 +6,7 @@
     "message": "QuickLog"
   },
   "extensionDescription": {
-    "message": "Log tasks in 1 sec in the side panel. Local time tracker & work log for daily reports - copy reports as CSV/TSV, no tracking."
+    "message": "Log tasks in 1 sec in the side panel. Work log - copy daily reports as CSV/TSV. Local by default (sync optional, off by default)."
   },
   "actionTitle": {
     "message": "Open QuickLog-Solo"

@@ -1,16 +1,7 @@
+[![version](https://img.shields.io/badge/version-1.50.7-blue)](projects/app/manifest.json)
 [![Chrome Web Store](https://img.shields.io/chrome-web-store/v/kllhfalcincleolgoepnailfjendigdh?logo=google-chrome&logoColor=white&label=Chrome%20Web%20Store)](https://chrome.google.com/webstore/detail/kllhfalcincleolgoepnailfjendigdh)
-[![version](https://img.shields.io/badge/version-1.50.6-blue)](projects/app/manifest.json)
 [![License](https://img.shields.io/badge/license-MIT-green)](LICENSE)
-[![Privacy: Local-First](https://img.shields.io/badge/Privacy-Local--First-brightgreen)](#-privacy--security)
-[![Manifest V3](https://img.shields.io/badge/Manifest-V3-orange)](projects/app/manifest.chrome.json)
-[![Tests](https://img.shields.io/github/actions/workflow/status/masanori-satake/QuickLog-Solo/code-quality.yml?branch=main&label=Tests)](https://github.com/masanori-satake/QuickLog-Solo/actions/workflows/code-quality.yml)
-[![Coverage](https://img.shields.io/github/actions/workflow/status/masanori-satake/QuickLog-Solo/coverage.yml?event=pull_request&label=Coverage)](https://github.com/masanori-satake/QuickLog-Solo/actions/workflows/coverage.yml)
-[![Pure Vanilla JS](https://img.shields.io/badge/Pure%20Vanilla%20JS-Zero%20Dependencies-informational?logo=javascript&logoColor=white)](#-privacy--security)
-[![pre-commit.ci status](https://results.pre-commit.ci/badge/github/masanori-satake/QuickLog-Solo/main.svg)](https://results.pre-commit.ci/latest/github/masanori-satake/QuickLog-Solo/main)
-[![Web Deploy](https://img.shields.io/github/actions/workflow/status/masanori-satake/QuickLog-Solo/deploy-pages.yml?branch=main&label=Web%20Deploy)](https://github.com/masanori-satake/QuickLog-Solo/actions/workflows/deploy-pages.yml)
-![Chromebook / ChromeOS Optimized](https://img.shields.io/badge/Chromebook%20%2F%20ChromeOS-Optimized-blue?logo=googlechrome&logoColor=white)
-![100% Offline / Local-Only](https://img.shields.io/badge/100%25%20Offline-Local--Only-brightgreen)
-![Responsive & Multi-Layout Ready](https://img.shields.io/badge/Responsive-Multi--Layout%20Ready-orange)
+[![Privacy: Local by default](https://img.shields.io/badge/Privacy-Local%20by%20default-brightgreen)](#-privacy--security)
 
 # <img src="shared/assets/icon.svg" alt="" width="32" style="vertical-align: middle; margin-right: 8px;"> QuickLog-Solo - 1-Sec Local Task Logger & Time Tracker
 
@@ -62,7 +53,7 @@ For automatic updates and easy installation, get QuickLog-Solo directly from the
 
 To try the latest unreleased features:
 
-1. Download the release package (`QuickLog-Solo-v1.50.6.zip`) from the [GitHub Releases](https://github.com/masanori-satake/QuickLog-Solo/releases) page and extract it.
+1. Download the release package (`QuickLog-Solo-v1.50.7.zip`) from the [GitHub Releases](https://github.com/masanori-satake/QuickLog-Solo/releases) page and extract it.
 2. Open your browser's extensions page (`chrome://extensions` or `edge://extensions`).
 3. Enable **Developer mode**.
 4. Click **Load unpacked** and select the extracted directory.
