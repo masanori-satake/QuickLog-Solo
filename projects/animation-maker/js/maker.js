@@ -302,6 +302,7 @@ async function init() {
 }
 
 function setupTheme() {
+    const urlParams = new URLSearchParams(window.location.search);
     const themeParam = urlParams.get('theme');
     const savedTheme = localStorage.getItem('maker-theme') || localStorage.getItem('studio-theme');
     const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
@@ -321,7 +322,6 @@ function applyTheme() {
 }
 
 function setupLanguage() {
-    const urlParams = new URLSearchParams(window.location.search);
     const userLang = navigator.language || navigator.userLanguage || 'en';
     const matched = userLang.startsWith('ja') ? 'ja' : 'en';
 
