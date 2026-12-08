@@ -6,8 +6,6 @@ import { messages } from './messages.js';
 
 let currentLanguage = 'en';
 
-const SUPPORTED_LOCALES = Object.keys(messages).filter((key) => key !== '_common');
-
 /**
  * Detects the browser language: Japanese browsers get Japanese,
  * every other language falls back to English.

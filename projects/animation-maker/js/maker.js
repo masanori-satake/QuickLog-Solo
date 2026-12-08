@@ -302,7 +302,6 @@ async function init() {
 }
 
 function setupTheme() {
-    const urlParams = new URLSearchParams(window.location.search);
     const themeParam = urlParams.get('theme');
     const savedTheme = localStorage.getItem('maker-theme') || localStorage.getItem('studio-theme');
     const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
