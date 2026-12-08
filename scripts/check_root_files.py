@@ -10,6 +10,7 @@ ALLOWED_ROOT_ITEMS = {
     ".stylelintignore",
     ".stylelintrc.json",
     "AGENTS.md",
+    "CHANGELOG.md",
     "index.html",
     "LICENSE",
     "README.md",

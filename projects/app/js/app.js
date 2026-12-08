@@ -729,7 +729,7 @@ async function openHistoryActionModal(log) {
             await splitHistoryItem(log.id);
         } catch (err) {
             console.error('Failed to split history item:', err);
-            alert(t('alert-error') || 'Operation failed');
+            showToast(t('alert-error') || 'Operation failed');
         } finally {
             modal.classList.add('hidden');
             await syncState();
@@ -743,7 +743,7 @@ async function openHistoryActionModal(log) {
                 await deleteHistoryItem(log.id);
             } catch (err) {
                 console.error('Failed to delete history item:', err);
-                alert(t('alert-error') || 'Operation failed');
+                showToast(t('alert-error') || 'Operation failed');
             } finally {
                 modal.classList.add('hidden');
                 await syncState();
@@ -2992,7 +2992,9 @@ function showConfirm(message) {
         const cancelBtn = getEl(ID_CONFIRM_CANCEL_BTN);
 
         if (!modal || !msgEl || !okBtn || !cancelBtn) {
-            resolve(confirm(message));
+            // 自前モーダルが無い環境では標準 confirm() に頼らず、実行しない側に倒す
+            console.warn('QuickLog-Solo: confirm modal not found:', message);
+            resolve(false);
             return;
         }
 
@@ -4425,7 +4427,7 @@ function setupEventListeners() {
                     showToast(t('test-notification-message'));
                 } catch (err) {
                     console.error('PWA Notification creation failed:', err);
-                    alert(t('alert-error') || 'Notification creation failed');
+                    showToast(t('alert-error') || 'Notification creation failed');
                 }
             };
 
@@ -4437,16 +4439,16 @@ function setupEventListeners() {
                     if (permission === 'granted') {
                         sendPWANotif();
                     } else {
-                        alert(t('alarm-editor-note-extension-only') || 'Notification permission denied');
+                        showToast(t('alarm-editor-note-extension-only') || 'Notification permission denied');
                     }
                 } catch (err) {
                     console.error('Notification permission request failed:', err);
                 }
             } else {
-                alert(t('alarm-editor-note-extension-only') || 'Notification permission denied');
+                showToast(t('alarm-editor-note-extension-only') || 'Notification permission denied');
             }
         } else {
-            alert(t('alert-error') || 'Notifications not supported');
+            showToast(t('alert-error') || 'Notifications not supported');
         }
     });
 
@@ -4560,7 +4562,7 @@ function setupEventListeners() {
                     broadcastSync();
                 } catch (err) {
                     console.error('Initial sync failed:', err);
-                    alert(t('alert-import-error') || 'Sync failed');
+                    showToast(t('alert-import-error') || 'Sync failed');
                     await dbPut(STORE_SETTINGS, { key: SETTING_KEY_SESSION_SYNC, value: false });
                     e.target.checked = false;
                     await syncState();

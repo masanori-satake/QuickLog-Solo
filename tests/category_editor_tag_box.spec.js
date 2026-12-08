@@ -160,8 +160,9 @@ test.describe('Category Editor Tag Box', () => {
     await expect(page.locator('#global-tag-list .tag-pill')).toHaveCount(1);
 
     // Click Clear All button
-    page.on('dialog', dialog => dialog.accept());
     await page.click('#clear-all-btn');
+    // 自前確認ダイアログで OK を押す
+    await page.click('#confirm-ok-btn');
 
     // Tag Box should be empty
     await expect(page.locator('#global-tag-list .tag-pill')).toHaveCount(0);
@@ -216,8 +217,9 @@ test.describe('Category Editor Tag Box', () => {
     await expect(page.locator('#global-tag-list .tag-pill')).toHaveCount(2);
 
     // Delete selected category (CatA)
-    page.on('dialog', dialog => dialog.accept());
     await page.click('#delete-selected-btn');
+    // 自前確認ダイアログで OK を押す
+    await page.click('#confirm-ok-btn');
 
     // Tag Box should now only have tagB
     await expect(page.locator('#global-tag-list .tag-pill')).toHaveCount(1);

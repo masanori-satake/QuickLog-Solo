@@ -78,8 +78,9 @@ test.describe('Category Editor Features', () => {
     await page.keyboard.up('Control');
 
     // Click global delete button
-    page.on('dialog', dialog => dialog.accept()); // Handle confirmation
     await page.click('#delete-selected-btn');
+    // 自前確認ダイアログで OK を押す
+    await page.click('#confirm-ok-btn');
 
     // Verify items are deleted
     await expect(items).toHaveCount(initialCount - 2);

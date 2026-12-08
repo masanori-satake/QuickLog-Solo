@@ -1,4 +1,4 @@
-[![version](https://img.shields.io/badge/version-1.50.7-blue)](projects/app/manifest.json)
+[![version](https://img.shields.io/badge/version-1.50.8-blue)](projects/app/manifest.json)
 [![Chrome Web Store](https://img.shields.io/chrome-web-store/v/kllhfalcincleolgoepnailfjendigdh?logo=google-chrome&logoColor=white&label=Chrome%20Web%20Store)](https://chrome.google.com/webstore/detail/kllhfalcincleolgoepnailfjendigdh)
 [![License](https://img.shields.io/badge/license-MIT-green)](LICENSE)
 [![Privacy: Local by default](https://img.shields.io/badge/Privacy-Local%20by%20default-brightgreen)](#-privacy--security)
@@ -53,7 +53,7 @@ For automatic updates and easy installation, get QuickLog-Solo directly from the
 
 To try the latest unreleased features:
 
-1. Download the release package (`QuickLog-Solo-v1.50.7.zip`) from the [GitHub Releases](https://github.com/masanori-satake/QuickLog-Solo/releases) page and extract it.
+1. Download the release package (`QuickLog-Solo-v1.50.8.zip`) from the [GitHub Releases](https://github.com/masanori-satake/QuickLog-Solo/releases) page and extract it.
 2. Open your browser's extensions page (`chrome://extensions` or `edge://extensions`).
 3. Enable **Developer mode**.
 4. Click **Load unpacked** and select the extracted directory.
