@@ -5,12 +5,14 @@ const languages = ['ja', 'en'];
 
 test.describe('I18n display verification', () => {
     for (const lang of languages) {
+      test.describe(`locale ${lang}`, () => {
+        test.use({ locale: lang === 'ja' ? 'ja-JP' : 'en-US' });
+
         test(`verify display for language: ${lang}`, async ({ page }) => {
             // Allow more time on slow CI runners
             test.setTimeout(60000);
 
-            // Set language via URL parameter
-            await page.goto(`/projects/app/app.html?lang=${lang}`);
+            await page.goto('/projects/app/app.html');
 
             // Wait for application initialization
             await page.waitForSelector('#app');
@@ -45,5 +47,6 @@ test.describe('I18n display verification', () => {
             // But manually specifying a path is fine for local verification.
             await page.screenshot({ path: `tests/screenshots/lang_verify_${lang}.png` });
         });
+      });
     }
 });

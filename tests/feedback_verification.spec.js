@@ -5,7 +5,7 @@ test('Feedback implementation verification', async ({ page }) => {
   await page.setViewportSize({ width: 1280, height: 900 });
 
   // 1. Landing page follows browser language (Japanese or English only)
-  await page.goto('/projects/web/index.html?lang=en');
+  await page.goto('/projects/web/index.html');
   await expect(page.locator('[data-i18n="cta-test"]')).toHaveText('Try in Browser');
 
   // 2. Check Category Editor UI

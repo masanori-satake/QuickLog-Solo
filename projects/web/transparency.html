@@ -182,13 +182,8 @@
 
             // Update back link
             const backLink = document.getElementById('back-link');
-            if (backLink) backLink.href = 'index.html?lang=' + encodeURIComponent(safeLang);
+            if (backLink) backLink.href = 'index.html';
 
-            const url = new URL(window.location);
-            if (url.searchParams.get('lang') !== safeLang) {
-                url.searchParams.set('lang', safeLang);
-                window.history.replaceState({}, '', url);
-            }
 
             // Update font stack
             const fontStacks = {
@@ -203,9 +198,8 @@
 
         // Initialize language
         const urlParams = new URLSearchParams(window.location.search);
-        const langParam = urlParams.get('lang');
         const userLang = navigator.language.split('-')[0];
-        setLanguage(langParam || userLang || 'en');
+        setLanguage((userLang || 'en').startsWith('ja') ? 'ja' : 'en');
     </script>
 </body>
 </html>

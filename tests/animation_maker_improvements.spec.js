@@ -1,9 +1,11 @@
 import { test, expect } from '@playwright/test';
 
+test.use({ locale: 'ja-JP' });
+
 test.describe('QL-Animation Maker Improvements', () => {
   test('should verify play/pause button merger, guidelines visibility, scale math, and localization placeholders', async ({ page }) => {
     // 1. Load QL-Animation Maker directly in Japanese
-    await page.goto('/projects/animation-maker/index.html?lang=ja&theme=dark');
+    await page.goto('/projects/animation-maker/index.html?theme=dark');
     await page.waitForSelector('#maker-app');
     await page.waitForSelector('body.app-initialized');
 
@@ -130,7 +132,7 @@ test.describe('QL-Animation Maker Improvements', () => {
   });
 
   test('should verify filename renaming to custom animation name when selecting a GIF in Maker', async ({ page }) => {
-    await page.goto('/projects/animation-maker/index.html?lang=ja&theme=dark');
+    await page.goto('/projects/animation-maker/index.html?theme=dark');
     await page.waitForSelector('#maker-app');
     await page.waitForSelector('body.app-initialized');
 

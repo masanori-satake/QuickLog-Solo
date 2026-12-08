@@ -91,9 +91,7 @@ async function init() {
     }
 
     // Language normalization and persistence
-    const langParam = urlParams.get('lang');
-
-    setLanguage(langParam || state.language || 'auto');
+    setLanguage(state.language || 'auto');
     state.language = getLanguage();
 
     // Persist normalized language
@@ -198,10 +196,6 @@ async function init() {
         // Persist language
         await saveLanguage(lang);
 
-        // Update URL QueryString
-        const url = new URL(window.location);
-        url.searchParams.set('lang', lang);
-        window.history.replaceState({}, '', url);
     };
 
     state.onReorder = async (fromIndex, toIndex) => {

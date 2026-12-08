@@ -182,22 +182,8 @@ function applyTheme() {
 
 function setupLanguage() {
     const urlParams = new URLSearchParams(window.location.search);
-    const langParam = urlParams.get('lang');
-
-    const prefixes = ['ja', 'en'];
-    let matched = 'en';
-
-    if (langParam && prefixes.includes(langParam)) {
-        matched = langParam;
-    } else {
-        const userLang = navigator.language || navigator.userLanguage;
-        for (const prefix of prefixes) {
-            if (userLang.startsWith(prefix)) {
-                matched = prefix;
-                break;
-            }
-        }
-    }
+    const userLang = navigator.language || navigator.userLanguage || 'en';
+    const matched = userLang.startsWith('ja') ? 'ja' : 'en';
 
     state.currentLang = matched;
     state.metaLang = matched;
@@ -209,7 +195,7 @@ function setupLanguage() {
 function updateBackLink() {
     const backLink = document.querySelector('.back-link');
     if (backLink) {
-        backLink.href = `../web/index.html?lang=${encodeURIComponent(state.currentLang)}`;
+        backLink.href = '../web/index.html';
     }
 }
 
