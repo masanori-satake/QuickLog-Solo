@@ -47,18 +47,21 @@ describe('i18n Module', () => {
             expect(detectBrowserLanguage()).toBe('ja');
         });
 
-        test('detects language from navigator.language', () => {
+        test('detects Japanese from navigator.language, falls back to en otherwise', () => {
+            Object.defineProperty(window.navigator, 'language', { value: 'ja-JP', configurable: true });
+            expect(detectBrowserLanguage()).toBe('ja');
+
             Object.defineProperty(window.navigator, 'language', { value: 'de-DE', configurable: true });
-            expect(detectBrowserLanguage()).toBe('de');
+            expect(detectBrowserLanguage()).toBe('en');
 
             Object.defineProperty(window.navigator, 'language', { value: 'fr', configurable: true });
-            expect(detectBrowserLanguage()).toBe('fr');
+            expect(detectBrowserLanguage()).toBe('en');
         });
 
         test('detects language from navigator.userLanguage', () => {
             Object.defineProperty(window.navigator, 'language', { value: undefined, configurable: true });
-            Object.defineProperty(window.navigator, 'userLanguage', { value: 'es', configurable: true });
-            expect(detectBrowserLanguage()).toBe('es');
+            Object.defineProperty(window.navigator, 'userLanguage', { value: 'ja', configurable: true });
+            expect(detectBrowserLanguage()).toBe('ja');
         });
 
         test('fallbacks to en for unsupported language', () => {
@@ -85,7 +88,7 @@ describe('i18n Module', () => {
         test('handles auto behavior correctly', () => {
             Object.defineProperty(window.navigator, 'language', { value: 'ko', configurable: true });
             setLanguage('auto');
-            expect(getLanguage()).toBe('ko');
+            expect(getLanguage()).toBe('en');
         });
 
         test('fallbacks to en for invalid language in setLanguage', () => {
@@ -205,7 +208,7 @@ describe('i18n Module', () => {
 
     describe('Property 14: detectBrowserLanguage の lang パラメータ優先 (Deterministic)', () => {
         test('lang parameter takes precedence', () => {
-            const supported = ['ja', 'en', 'de', 'es', 'fr', 'pt', 'ko', 'zh'];
+            const supported = ['ja', 'en'];
             supported.forEach(lang => {
                 const url = new URL(window.location.href);
                 url.search = `?lang=${lang}`;

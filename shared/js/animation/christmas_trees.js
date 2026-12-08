@@ -21,22 +21,10 @@ export default class ChristmasTrees extends AnimationBase {
         name: {
             en: 'Christmas Trees',
             ja: 'クリスマスツリー',
-            de: 'Weihnachtsbäume',
-            es: 'Árboles de Navidad',
-            fr: 'Sapins de Noël',
-            pt: 'Árvores de Natal',
-            ko: '크리스마스 트리',
-            zh: '圣诞树'
         },
         description: {
             en: 'Two Christmas trees stand at either side, their ornaments twinkling softly and the stars on top glowing gently.',
             ja: '左右に立つ2本のクリスマスツリー。オーナメントが静かに瞬き、てっぺんの星が淡く光る待機用アニメーション。',
-            de: 'Zwei Weihnachtsbäume stehen links und rechts, ihre Kugeln funkeln sanft und die Sterne an der Spitze leuchten.',
-            es: 'Dos árboles de Navidad a cada lado, con adornos que parpadean suavemente y estrellas brillando en la copa.',
-            fr: 'Deux sapins de Noël de chaque côté, leurs décorations scintillent doucement et les étoiles brillent au sommet.',
-            pt: 'Duas árvores de Natal, uma de cada lado, com enfeites piscando suavemente e estrelas brilhando no topo.',
-            ko: '양쪽에 선 두 그루의 크리스마스 트리. 장식이 부드럽게 반짝이고 꼭대기의 별이 은은하게 빛나는 대기용 애니메이션.',
-            zh: '两侧各立一棵圣诞树，饰物轻轻闪烁，树顶的星星散发柔和的光。'
         },
         author: 'QuickLog-Solo',
         rewindable: true

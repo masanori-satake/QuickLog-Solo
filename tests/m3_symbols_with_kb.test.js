@@ -37,7 +37,7 @@ describe('M3SymbolsWithKB Animation Module', () => {
         expect(metadata.author).toBe('QuickLog-Solo');
         expect(metadata.rewindable).toBe(true);
 
-        const locales = ['en', 'ja', 'de', 'es', 'fr', 'pt', 'ko', 'zh'];
+        const locales = ['en', 'ja'];
         locales.forEach(lang => {
             expect(metadata.name[lang]).toBeDefined();
             expect(typeof metadata.name[lang]).toBe('string');

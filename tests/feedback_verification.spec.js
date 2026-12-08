@@ -4,11 +4,9 @@ test('Feedback implementation verification', async ({ page }) => {
   test.setTimeout(60000);
   await page.setViewportSize({ width: 1280, height: 900 });
 
-  // 1. Check Language Flags
-  await page.goto('/projects/web/index.html');
-  const langOptions = await page.locator('#lang-select-landing option').allTextContents();
-  console.log('Lang Options:', langOptions);
-  expect(langOptions[0]).toContain('English');
+  // 1. Landing page follows browser language (Japanese or English only)
+  await page.goto('/projects/web/index.html?lang=en');
+  await expect(page.locator('[data-i18n="cta-test"]')).toHaveText('Try in Browser');
 
   // 2. Check Category Editor UI
   await page.goto('/projects/category-editor/index.html');

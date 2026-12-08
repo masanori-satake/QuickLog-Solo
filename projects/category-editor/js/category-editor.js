@@ -59,7 +59,6 @@ const elements = {
     closeBtn: document.getElementById('close-btn'),
     clearAllBtn: document.getElementById('clear-all-btn'),
     globalTagListEl: document.getElementById('global-tag-list'),
-    langSelect: document.getElementById('lang-select-editor'),
     themeToggle: document.getElementById('theme-toggle'),
     undoBtn: document.getElementById('undo-btn'),
     redoBtn: document.getElementById('redo-btn'),
@@ -156,7 +155,7 @@ function setupAppMode(urlParams) {
 
 function setupLanguage(urlParams) {
     const langParam = urlParams.get('lang');
-    const prefixes = ['ja', 'de', 'es', 'fr', 'pt', 'ko', 'zh', 'en'];
+    const prefixes = ['ja', 'en'];
     let matched = 'en';
 
     if (langParam && prefixes.includes(langParam)) {
@@ -171,7 +170,6 @@ function setupLanguage(urlParams) {
         }
     }
     state.currentLang = matched;
-    elements.langSelect.value = matched;
     updateTranslations();
     updateBackLink();
 }
@@ -211,19 +209,6 @@ function setupAnimationEngine() {
 }
 
 function setupEventListeners() {
-    elements.langSelect.addEventListener('change', async (e) => {
-        state.currentLang = e.target.value;
-
-        const url = new URL(window.location);
-        url.searchParams.set('lang', state.currentLang);
-        window.history.replaceState({}, '', url);
-
-        updateTranslations();
-        updateBackLink();
-        state.renderCategoryList();
-        await state.populateAnimationOptions();
-        state.renderDetail();
-    });
 
     elements.themeToggle.addEventListener('change', () => {
         state.currentTheme = elements.themeToggle.checked ? 'dark' : 'light';

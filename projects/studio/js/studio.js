@@ -49,7 +49,6 @@ const state = {
 // DOM Elements
 const elements = {
     sampleSelect: document.getElementById('sample-select'),
-    langSelect: document.getElementById('lang-select-studio'),
     themeToggle: document.getElementById('theme-toggle'),
     metaLangSelect: document.getElementById('meta-lang-select'),
     codeTabs: document.querySelectorAll('.code-tab'),
@@ -185,7 +184,7 @@ function setupLanguage() {
     const urlParams = new URLSearchParams(window.location.search);
     const langParam = urlParams.get('lang');
 
-    const prefixes = ['ja', 'de', 'es', 'fr', 'pt', 'ko', 'zh', 'en'];
+    const prefixes = ['ja', 'en'];
     let matched = 'en';
 
     if (langParam && prefixes.includes(langParam)) {
@@ -202,7 +201,6 @@ function setupLanguage() {
 
     state.currentLang = matched;
     state.metaLang = matched;
-    elements.langSelect.value = matched;
     elements.metaLangSelect.value = matched;
     updateTranslations();
     updateBackLink();
@@ -265,28 +263,6 @@ function populateSamples() {
 }
 
 function setupEventListeners() {
-    elements.langSelect.addEventListener('change', (e) => {
-        state.currentLang = e.target.value;
-
-        const url = new URL(window.location);
-        url.searchParams.set('lang', state.currentLang);
-        window.history.replaceState({}, '', url);
-
-        updateTranslations();
-        updateBackLink();
-
-        const val = elements.sampleSelect.value;
-        elements.sampleSelect.replaceChildren();
-        const placeholder = document.createElement('option');
-        placeholder.value = '';
-        placeholder.setAttribute('data-i18n', 'sample-select-placeholder');
-        placeholder.textContent = state.getMsg('sample-select-placeholder');
-        elements.sampleSelect.appendChild(placeholder);
-
-        updateTranslations();
-        populateSamples();
-        elements.sampleSelect.value = val;
-    });
 
     elements.themeToggle.addEventListener('change', () => {
         state.currentTheme = elements.themeToggle.checked ? 'dark' : 'light';

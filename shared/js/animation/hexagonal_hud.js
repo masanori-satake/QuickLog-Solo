@@ -13,22 +13,10 @@ export default class HexagonalHud extends AnimationBase {
         name: {
             en: "Hexagonal HUD Sync & Pulse",
             ja: "ヘキサゴンHUD",
-            de: "Hexagonales HUD-Sync & Puls",
-            es: "Sincronización y pulso de HUD hexagonal",
-            fr: "Synchronisation et pulsation de HUD hexagonal",
-            pt: "Sincronização e pulsação de HUD hexagonal",
-            ko: "육각형 HUD 싱크 & 펄스",
-            zh: "六角形HUD同步与脉冲"
         },
         description: {
             en: "Concentric sharp hexagons expand outward in a low-framerate rhythm while 'ACTIVE' flashes in the core.",
             ja: "一定のリズムで同心円状の六角形が中央から外側へ拡大し、中央部に「ACTIVE」の文字がネオンカラーで明滅します。",
-            de: "Konzentrische scharfe Sechsecke dehnen sich in einem rhythmischen Puls mit niedriger Bildrate nach außen aus, während 'ACTIVE' im Kern blinkt.",
-            es: "Hexágonos concéntricos nítidos se expanden hacia afuera en un pulso rítmico de baja velocidad de fotogramas, mientras 'ACTIVE' parpadea en el núcleo.",
-            fr: "Des hexagones concentriques nets s'étendent vers l'extérieur dans une pulsation rythmique à faible taux de rafraîchissement, tandis que 'ACTIVE' clignote au cœur.",
-            pt: "Hexágonos concêntricos nítidos se expandem para fora em uma pulsação rítmica de baixa taxa de quadros, enquanto 'ACTIVE' pisca no núcleo.",
-            ko: "동심원의 선명한 육각형이 낮은 프레임 레이트로 리드미컬하게 바깥쪽으로 확장하며, 중앙에 'ACTIVE' 텍스트가 깜박입니다.",
-            zh: "同心清晰的六角形以低帧率节奏脉冲向外扩张，同时'ACTIVE'在核心处闪烁。"
         },
         author: "QuickLog-Solo",
         devOnly: true,

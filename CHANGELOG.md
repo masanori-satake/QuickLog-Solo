@@ -1,5 +1,15 @@
 # Changelog
 
+## [1.51.0] - 2026-12-08
+
+### English
+
+- Display language is now Japanese and English only. Japanese browsers get Japanese; every other browser language falls back to English. The manual language switcher and the German, Spanish, French, Portuguese, Korean, and Chinese translations were removed from the extension, the linked editors (alarm, category, animation maker, studio), the PWA, and the landing/guide/policy/transparency pages, to keep maintenance cost down. A stored language value from the old switcher is ignored.
+
+### 日本語
+
+- 表示言語を日本語と英語のみに統一しました。ブラウザ言語が日本語なら日本語、それ以外は英語にフォールバックします。手動の言語切替と、ドイツ語・スペイン語・フランス語・ポルトガル語・韓国語・中国語の翻訳を、拡張機能本体、連携エディタ（アラーム、カテゴリ、アニメーションメーカー、スタジオ）、PWA、紹介・ガイド・ポリシー・透明性ページから削除し、保守コストを抑えます。旧切替で保存された言語設定値は無視されます。
+
 ## [1.50.9] - 2026-12-08
 
 ### English

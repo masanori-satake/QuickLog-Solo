@@ -44,7 +44,6 @@ const elements = {
     undoBtn: document.getElementById('undo-btn'),
     redoBtn: document.getElementById('redo-btn'),
     themeToggle: document.getElementById('theme-toggle'),
-    langSelect: document.getElementById('lang-select-editor'),
     resetBtn: document.getElementById('reset-btn'),
     alarmResetBtn: document.getElementById('alarm-reset-btn')
 };
@@ -96,7 +95,6 @@ async function init() {
 
     setLanguage(langParam || state.language || 'auto');
     state.language = getLanguage();
-    elements.langSelect.value = state.language;
 
     // Persist normalized language
     await saveLanguage(state.language);
@@ -125,7 +123,6 @@ async function init() {
         ui.renderAlarmList();
         ui.renderDetail();
         ui.updateHistoryButtons(history);
-        elements.langSelect.value = state.language;
         elements.themeToggle.checked = (state.theme === 'dark');
         document.body.className = `theme-${state.theme}`;
         applyLanguage();
@@ -262,10 +259,6 @@ async function init() {
         state.onThemeChange(state.theme);
     });
 
-    elements.langSelect.addEventListener('change', (e) => {
-        state.language = e.target.value;
-        state.onLanguageChange(state.language);
-    });
 
     // Reset button
     elements.resetBtn.onclick = async () => {

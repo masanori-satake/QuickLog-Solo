@@ -11,22 +11,10 @@ export default class Cats extends AnimationBase {
         name: {
             en: "Cats",
             ja: "猫",
-            de: "Katzen",
-            es: "Gatos",
-            fr: "Chats",
-            pt: "Gatos",
-            ko: "고양이",
-            zh: "猫"
         },
         description: {
             en: "Pixel art cats walking around and eating food.",
             ja: "猫たちが歩き回ったり、餌を食べたりします。",
-            de: "Pixel-Art-Katzen, die herumspazieren und Futter fressen.",
-            es: "Gatos de arte de píxeles caminando y comiendo comida.",
-            fr: "Des chats en pixel art qui se promènent et mangent de la nourriture.",
-            pt: "Gatos de arte pixelada andando e comendo comida.",
-            ko: "도트 아트 고양이들이 돌아다니며 먹이를 먹습니다.",
-            zh: "像素艺术猫在到处走动并吃食物。"
         },
         author: "QuickLog-Solo"
     };

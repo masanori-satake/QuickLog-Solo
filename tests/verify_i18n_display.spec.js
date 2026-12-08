@@ -1,7 +1,7 @@
 
 import { test, expect } from '@playwright/test';
 
-const languages = ['ja', 'en', 'de', 'es', 'fr', 'pt', 'ko', 'zh'];
+const languages = ['ja', 'en'];
 
 test.describe('I18n display verification', () => {
     for (const lang of languages) {
@@ -24,12 +24,6 @@ test.describe('I18n display verification', () => {
             const expectedStopTexts = {
                 'ja': '終了',
                 'en': 'Stop',
-                'de': 'Beenden',
-                'es': 'Detener',
-                'fr': 'Arrêter',
-                'pt': 'Parar',
-                'ko': '종료',
-                'zh': '停止'
             };
             await expect(stopBtnText).toHaveText(expectedStopTexts[lang]);
 

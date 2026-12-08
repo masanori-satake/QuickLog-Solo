@@ -36,7 +36,7 @@ async function initializeBackground() {
 
         // Ensure language is set correctly for notifications
         if (state.language) {
-            setLanguage(state.language);
+            setLanguage();
         }
 
         setupBroadcastChannel();

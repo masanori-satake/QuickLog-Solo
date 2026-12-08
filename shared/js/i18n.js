@@ -24,25 +24,21 @@ export function detectBrowserLanguage() {
     }
 
     const lang = typeof navigator !== 'undefined' ? navigator.language || navigator.userLanguage || 'en' : 'en';
-    for (const prefix of SUPPORTED_LOCALES) {
-        if (lang.startsWith(prefix)) return prefix;
-    }
-    return 'en';
+    // Japanese browsers get Japanese; every other language falls back to English.
+    return lang.startsWith('ja') ? 'ja' : 'en';
 }
 
 /**
- * Sets the current language.
- * @param {string} lang - 'ja', 'en', 'de', 'es', 'fr', 'pt', 'ko', 'zh' or 'auto'
+ * Sets the current language. Only Japanese and English are supported:
+ * an explicit 'ja'/'en' is honoured, anything else (including a stored
+ * value from the old manual switch) falls back to browser detection.
  */
 export function setLanguage(lang) {
-    if (lang === 'auto') {
-        const detected = detectBrowserLanguage();
-        currentLanguage = SUPPORTED_LOCALES.includes(detected) ? detected : 'en';
-    } else if (typeof lang === 'string' && SUPPORTED_LOCALES.includes(lang)) {
-        currentLanguage = lang;
-    } else {
-        currentLanguage = 'en'; // Fallback
-    }
+    // Only Japanese and English are supported. An explicit 'ja'/'en'
+    // (e.g. the lang query parameter) is honoured; anything else,
+    // including a stored value from the old manual switch, falls back
+    // to browser detection (Japanese browsers: ja, otherwise en).
+    currentLanguage = lang === 'ja' || lang === 'en' ? lang : detectBrowserLanguage();
 }
 
 /**
