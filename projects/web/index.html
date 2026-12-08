@@ -459,12 +459,6 @@
             const safeLang = getSafeLang(lang);
             currentLang = safeLang;
 
-            const url = new URL(window.location);
-            if (url.searchParams.get('lang') !== safeLang) {
-                url.searchParams.set('lang', safeLang);
-                window.history.replaceState({}, '', url);
-            }
-
             document.querySelectorAll('[data-i18n]').forEach(el => {
                 const key = el.getAttribute('data-i18n');
                 if (translations[safeLang][key]) {
@@ -491,11 +485,10 @@
 
             // Update dropdown value
 
-            // Update internal links with language parameter
             const updateLink = (id, base) => {
                 const el = document.getElementById(id);
                 if (el) {
-                    el.href = base + '?lang=' + encodeURIComponent(safeLang);
+                    el.href = base;
                 }
             };
             updateLink('cta-maker-link', '../animation-maker/');
@@ -519,24 +512,8 @@
             .catch(err => console.error('Failed to load version:', err));
 
         // Initialize language
-        const urlParams = new URLSearchParams(window.location.search);
-        const langParam = urlParams.get('lang');
-
-        const prefixes = ['ja', 'de', 'es', 'fr', 'pt', 'ko', 'zh', 'en'];
-        let matched = 'en';
-
-        if (langParam && prefixes.includes(langParam)) {
-            matched = langParam;
-        } else {
-            const userLang = navigator.language || navigator.userLanguage;
-            for (const prefix of prefixes) {
-                if (userLang.startsWith(prefix)) {
-                    matched = prefix;
-                    break;
-                }
-            }
-        }
-        setLanguage(matched);
+        const userLang = navigator.language || navigator.userLanguage || 'en';
+        setLanguage(userLang.startsWith('ja') ? 'ja' : 'en');
 
         function showSetup(browser, event) {
             document.querySelectorAll('.setup-tab-content').forEach(el => el.classList.add('hidden'));
@@ -602,7 +579,7 @@
 
         function loadPreview(iframe, dbName) {
             const safeLang = getSafeLang(currentLang);
-            const previewUrl = '../pwa/index.html?lang=' + encodeURIComponent(safeLang) + '&db=' + encodeURIComponent(dbName);
+            const previewUrl = '../pwa/index.html?db=' + encodeURIComponent(dbName);
             if (iframe.src !== previewUrl) {
                 iframe.src = previewUrl;
             }

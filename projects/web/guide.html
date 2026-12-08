@@ -228,13 +228,9 @@
             const imgBackup = document.getElementById('img-backup');
             if (imgBackup) imgBackup.src = currentImages.backup;
 
-            const url = new URL(window.location);
-            url.searchParams.set('lang', safeLang);
-            window.history.replaceState({}, '', url);
-
             const backLink = document.querySelector('.back-link');
             if (backLink) {
-                backLink.href = `index.html?lang=${encodeURIComponent(safeLang)}`;
+                backLink.href = 'index.html';
             }
 
             // Update page title
@@ -246,8 +242,7 @@
         }
 
         // Initialize language
-        const params = new URLSearchParams(window.location.search);
-        const lang = params.get('lang') || (navigator.language.startsWith('ja') ? 'ja' : 'en');
+        const lang = navigator.language.startsWith('ja') ? 'ja' : 'en';
         setLanguage(lang);
     </script>
 </body>

@@ -9,20 +9,11 @@ let currentLanguage = 'en';
 const SUPPORTED_LOCALES = Object.keys(messages).filter((key) => key !== '_common');
 
 /**
- * Detects the browser language and returns the best matching language code.
- * Supports 'lang' query parameter as a hint.
+ * Detects the browser language: Japanese browsers get Japanese,
+ * every other language falls back to English.
  * @returns {string}
  */
 export function detectBrowserLanguage() {
-    if (typeof window !== 'undefined' && window.location) {
-        const search = window.location.search || '';
-        const urlParams = new URLSearchParams(search);
-        const langParam = urlParams.get('lang');
-        if (langParam && SUPPORTED_LOCALES.includes(langParam)) {
-            return langParam;
-        }
-    }
-
     const lang = typeof navigator !== 'undefined' ? navigator.language || navigator.userLanguage || 'en' : 'en';
     // Japanese browsers get Japanese; every other language falls back to English.
     return lang.startsWith('ja') ? 'ja' : 'en';

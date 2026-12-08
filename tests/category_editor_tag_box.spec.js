@@ -1,9 +1,11 @@
 import { test, expect } from '@playwright/test';
 
+test.use({ locale: 'ja-JP' });
+
 test.describe('Category Editor Tag Box', () => {
   test.beforeEach(async ({ context, page }) => {
     await context.grantPermissions(['clipboard-read', 'clipboard-write']);
-    await page.goto('http://localhost:8080/projects/category-editor/index.html?lang=ja');
+    await page.goto('http://localhost:8080/projects/category-editor/index.html');
     await page.waitForSelector('.category-item');
 
     // Clear categories using evaluate to ensure a clean state for every test

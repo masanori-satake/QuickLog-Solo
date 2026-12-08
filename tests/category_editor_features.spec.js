@@ -3,7 +3,7 @@ import { test, expect } from '@playwright/test';
 test.describe('Category Editor Features', () => {
   test.beforeEach(async ({ page }) => {
     // Navigate to the Category Editor
-    await page.goto('http://localhost:8080/projects/category-editor/index.html?lang=en');
+    await page.goto('http://localhost:8080/projects/category-editor/index.html');
     // Ensure the app is loaded
     await page.waitForSelector('.category-item');
   });

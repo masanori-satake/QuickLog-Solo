@@ -40,13 +40,6 @@ describe('i18n Module', () => {
     });
 
     describe('detectBrowserLanguage', () => {
-        test('detects language from URL parameter', () => {
-            const url = new URL(window.location.href);
-            url.search = '?lang=ja';
-            window.history.replaceState({}, '', url.toString());
-            expect(detectBrowserLanguage()).toBe('ja');
-        });
-
         test('detects Japanese from navigator.language, falls back to en otherwise', () => {
             Object.defineProperty(window.navigator, 'language', { value: 'ja-JP', configurable: true });
             expect(detectBrowserLanguage()).toBe('ja');
@@ -206,15 +199,4 @@ describe('i18n Module', () => {
         });
     });
 
-    describe('Property 14: detectBrowserLanguage の lang パラメータ優先 (Deterministic)', () => {
-        test('lang parameter takes precedence', () => {
-            const supported = ['ja', 'en'];
-            supported.forEach(lang => {
-                const url = new URL(window.location.href);
-                url.search = `?lang=${lang}`;
-                window.history.replaceState({}, '', url.toString());
-                expect(detectBrowserLanguage()).toBe(lang);
-            });
-        });
-    });
 });

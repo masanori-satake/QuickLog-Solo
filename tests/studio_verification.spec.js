@@ -2,7 +2,7 @@ import { test, expect } from '@playwright/test';
 
 test.describe('Animation Studio Verification', () => {
     test('should load Animation Studio and select a sample', async ({ page }) => {
-        await page.goto('/projects/studio/index.html?lang=en');
+        await page.goto('/projects/studio/index.html');
 
         // Check if the page title contains Studio
         await expect(page).toHaveTitle(/Animation Studio/);

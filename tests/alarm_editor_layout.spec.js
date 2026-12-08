@@ -3,7 +3,7 @@ import { test, expect } from '@playwright/test';
 test.describe('Alarm Editor Layout and Features', () => {
   test.beforeEach(async ({ page }) => {
     // Navigate to the Alarm Editor
-    await page.goto('http://localhost:8080/projects/alarm-editor/index.html?lang=en');
+    await page.goto('http://localhost:8080/projects/alarm-editor/index.html');
     // Ensure the app is loaded
     await page.waitForSelector('.alarm-item');
   });

@@ -1,5 +1,15 @@
 # Changelog
 
+## [1.51.1] - 2026-12-08
+
+### English
+
+- Removed the `lang=` query-parameter hand-off between the extension, the linked editors, and the landing pages. Every surface now decides the display language the same way (Japanese browsers: Japanese, otherwise English), so passing the language along is no longer needed.
+
+### 日本語
+
+- 拡張機能、連携エディタ、紹介ページの間で行っていた `lang=` クエリパラメータでの言語受け渡しを削除しました。すべての画面が同じ判定（日本語ブラウザなら日本語、それ以外は英語）で表示言語を決めるため、受け渡しは不要になりました。
+
 ## [1.51.0] - 2026-12-08
 
 ### English
