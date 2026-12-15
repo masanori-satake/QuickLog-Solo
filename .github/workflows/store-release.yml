@@ -11,8 +11,9 @@ on:
           - chrome
           - both
           - edge
-        # パイロット初回は Chrome のみで実走するため chrome を既定にする（Edge 初回提出は 2026-11-21 に公開済み）
-        default: 'chrome'
+        # 既定値はリポジトリごとに決める。Edge の初回提出が済んでいない間は
+        # chrome を既定にし、誤って Edge へ投げる事故を防ぐこと。
+        default: 'both'
 
 # 提出の直列化は base 側（ストア別ジョブの concurrency）で行うため、
 # 呼び出し側に concurrency は置かない（実行中の提出をキャンセルしない）。

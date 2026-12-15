@@ -1,5 +1,15 @@
 # Changelog
 
+## [1.51.5] - 2026-12-15
+
+### English
+
+- Changed the default store-submission target in the Store Release workflow from Chrome only to both stores, matching the other series repositories. The Chrome-only default was left over from the pilot run and caused 1.51.4 to miss the Edge submission. No behaviour change, and this version is not submitted to the stores until the next release.
+
+### 日本語
+
+- ストア提出ワークフローの提出先既定を Chrome のみから両ストアへ変更し、シリーズの他リポジトリと揃えました。Chrome のみの既定はパイロット実走時の名残で、1.51.4 の Edge 提出漏れの原因でした。動作の変更はなく、この版は次回リリースまでストアへ提出しません。
+
 ## [1.51.4] - 2026-12-09
 
 ### English
