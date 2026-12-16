@@ -106,7 +106,6 @@ const state = {
 // DOM Elements
 const elements = {
     themeToggle: document.getElementById('theme-toggle'),
-    langSelect: document.getElementById('lang-select-maker'),
     animationList: document.getElementById('animation-list'),
     addAnimBtn: document.getElementById('add-anim-btn'),
 
@@ -323,25 +322,10 @@ function applyTheme() {
 }
 
 function setupLanguage() {
-    const urlParams = new URLSearchParams(window.location.search);
-    const langParam = urlParams.get('lang');
-    const prefixes = ['ja', 'de', 'es', 'fr', 'pt', 'ko', 'zh', 'en'];
-    let matched = 'en';
-
-    if (langParam && prefixes.includes(langParam)) {
-        matched = langParam;
-    } else {
-        const userLang = navigator.language || navigator.userLanguage;
-        for (const prefix of prefixes) {
-            if (userLang.startsWith(prefix)) {
-                matched = prefix;
-                break;
-            }
-        }
-    }
+    const userLang = navigator.language || navigator.userLanguage || 'en';
+    const matched = userLang.startsWith('ja') ? 'ja' : 'en';
 
     state.currentLang = matched;
-    elements.langSelect.value = matched;
     updateTranslations();
 }
 
@@ -937,7 +921,11 @@ function showItemMenu(e, id) {
     delBtn.onclick = async (event) => {
         event.stopPropagation();
         menu.remove();
-        if (confirm(state.getMsg('confirm-delete-custom-anim').replace('{name}', state.customAnimations[id].name))) {
+        if (
+            await showConfirm(
+                state.getMsg('confirm-delete-custom-anim').replace('{name}', state.customAnimations[id].name)
+            )
+        ) {
             await deleteAnimation(id);
         }
     };
@@ -1767,15 +1755,6 @@ function setupEventListeners() {
         if (menu && !menu.contains(e.target)) {
             menu.remove();
         }
-    });
-
-    elements.langSelect.addEventListener('change', (e) => {
-        state.currentLang = e.target.value;
-        const url = new URL(window.location);
-        url.searchParams.set('lang', state.currentLang);
-        window.history.replaceState({}, '', url);
-        updateTranslations();
-        updateBoundaryLines();
     });
 
     elements.themeToggle.addEventListener('change', () => {

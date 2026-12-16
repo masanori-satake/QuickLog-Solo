@@ -12,22 +12,10 @@ export default class M3SymbolsWithKB extends AnimationBase {
         name: {
             en: "M3 Symbols (KB)",
             ja: "M3シンボル (KB)",
-            de: "M3-Symbole (KB)",
-            es: "Símbolos M3 (KB)",
-            fr: "Symboles M3 (KB)",
-            pt: "Símbolos M3 (KB)",
-            ko: "M3 심볼 (KB)",
-            zh: "M3 符号 (KB)"
         },
         description: {
             en: "Break reminder animation displaying Material Design 3 symbols with Ken Burns zoom, random placement, and rotation tilt.",
             ja: "M3シンボルがランダムな位置・傾き・大きさでKen Burns効果で拡大・フェードし、休憩中であることを優しく知らせるアニメーションです。",
-            de: "Pause-Erinnerungsanimation mit Material Design 3-Symbolen mit Ken Burns-Zoom, zufälliger Platzierung und Drehung.",
-            es: "Animación de recordatorio de descanso que muestra símbolos de Material Design 3 con zoom Ken Burns, ubicación aleatoria e inclinación.",
-            fr: "Animation de rappel de pause affichant des symboles Material Design 3 avec zoom Ken Burns, placement aléatoire et inclinaison.",
-            pt: "Animação de lembrete de pausa exibindo símbolos do Material Design 3 com zoom Ken Burns, posicionamento aleatório e inclinação.",
-            ko: "Ken Burns 줌, 렌덤 위치 및 회전 효과로 Material Design 3 심볼을 표시하여 휴식 중임을 알려주는 애니메이션입니다.",
-            zh: "带有 Ken Burns 缩放、随机位置和倾斜旋转的 Material Design 3 符号休息提醒动画。"
         },
         author: "QuickLog-Solo",
         rewindable: true

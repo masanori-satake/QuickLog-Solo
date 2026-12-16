@@ -50,11 +50,11 @@ test.describe('Launch QL-Animation Maker from Settings', () => {
     const url = popup.url();
     console.log(`Opened popup URL (dark): ${url}`);
 
-    // Verify URL contains correct theme and language query parameters
+    // Verify URL contains the theme parameter and no language parameter
     expect(url).toContain('animation-maker/index.html');
     const urlObj = new URL(url);
     expect(urlObj.searchParams.get('theme')).toBe('dark');
-    expect(urlObj.searchParams.get('lang')).toBeTruthy();
+    expect(urlObj.searchParams.get('lang')).toBeNull();
 
     // Verify popup body actually has theme-dark class
     const bodyClass = await popup.locator('body').getAttribute('class');

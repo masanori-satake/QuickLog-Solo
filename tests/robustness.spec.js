@@ -1,46 +1,39 @@
 import { test, expect } from '@playwright/test';
 
 test.describe('Robustness and Persistence', () => {
-  test('should persist language when navigating from landing to sub-projects', async ({ page }) => {
-    // 1. Start on landing page in English
-    await page.goto('/projects/web/index.html?lang=en');
-    await expect(page.locator('#lang-select-landing')).toHaveValue('en');
+  test('should show English when navigating from landing to sub-projects', async ({ page }) => {
+    await page.goto('/projects/web/index.html');
     await expect(page.locator('[data-i18n="cta-test"]')).toHaveText('Try in Browser');
 
-    // 2. Navigate to Guide
     await page.click('#quick-start-guide-link');
-    await page.waitForURL(/guide\.html\?lang=en/);
-    await expect(page.locator('#lang-select-guide')).toHaveValue('en');
+    await page.waitForURL(/guide\.html/);
     await expect(page.locator('[data-i18n="guide-title"]')).toHaveText('Record in 1s, Total in 1s.');
 
-    // 3. Go back to Landing from Guide
     await page.click('.back-link');
-    await page.waitForURL(/index\.html\?lang=en/);
+    await page.waitForURL(/index\.html/);
 
-    // 4. Change language to Japanese on Landing
-    await page.selectOption('#lang-select-landing', 'ja');
-    await expect(page.locator('[data-i18n="cta-test"]')).toHaveText('ブラウザで試す');
-
-    // 5. Navigate to Studio
     await page.click('#cta-studio-link');
-    await page.waitForURL(/studio\/.*lang=ja/);
-    await expect(page.locator('#lang-select-studio')).toHaveValue('ja');
+    await page.waitForURL(/studio\//);
     await expect(page.locator('[data-i18n="studio-title"]')).toHaveText(/QL-Animation Studio/);
 
-    // 6. Go back to Landing from Studio
     await page.click('.back-link');
-    await page.waitForURL(/web\/.*lang=ja/);
+    await page.waitForURL(/web\//);
 
-    // 7. Navigate to Category Editor
     await page.click('#cta-editor-link');
-    await page.waitForURL(/category-editor\/.*lang=ja/);
-    await expect(page.locator('#lang-select-editor')).toHaveValue('ja');
-    await expect(page.locator('[data-i18n="category-editor-title"]')).toHaveText(/QL-Category Editor|業務カテゴリ・エディタ/);
+    await page.waitForURL(/category-editor\//);
+    await expect(page.locator('[data-i18n="category-editor-title"]')).toHaveText(/Business Category Editor|業務カテゴリ・エディタ/);
 
-    // 8. Go back to Landing
     await page.click('.back-link');
-    await page.waitForURL(/web\/.*lang=ja/);
-    await expect(page.locator('#lang-select-landing')).toHaveValue('ja');
+    await page.waitForURL(/web\//);
+  });
+
+  test.describe('Japanese locale', () => {
+    test.use({ locale: 'ja-JP' });
+
+    test('should show Japanese on the landing page', async ({ page }) => {
+      await page.goto('/projects/web/index.html');
+      await expect(page.locator('[data-i18n="cta-test"]')).toHaveText('ブラウザで試す');
+    });
   });
 
   test('should handle very long category names in the side panel', async ({ page }) => {

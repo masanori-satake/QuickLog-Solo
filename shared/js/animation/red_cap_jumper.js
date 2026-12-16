@@ -12,22 +12,10 @@ export default class RedCapJumper extends AnimationBase {
         name: {
             en: "Red-Cap Jumper & Dust Clouds",
             ja: "ジャンプアクション",
-            de: "Rotkappen-Springer & Staubwolken",
-            es: "Saltador de gorra roja y nubes de polvo",
-            fr: "Sauteur à casquette rouge et nuages de poussière",
-            pt: "Saltador de boné vermelho e nuvens de poeira",
-            ko: "빨간 모자 점퍼와 먼지 구름",
-            zh: "红帽跳跃者与尘埃云"
         },
         description: {
             en: "A retro pixel hero leaps in a parabolic arc every 1.5 seconds, emitting tiny dust particles upon landing.",
             ja: "レトロなドット絵のヒーローが1.5秒ごとに跳躍し、着地時に足元から白い砂煙が左右に飛び散ります。",
-            de: "Ein Retro-Pixel-Held springt alle 1,5 Sekunden in einem parabolischen Bogen und stößt beim Landen winzige Staubpartikel aus.",
-            es: "Un héroe de píxeles retro salta en un arco parabólico cada 1,5 segundos, emitiendo pequeñas partículas de polvo al aterrizar.",
-            fr: "Un héros rétro en pixel saut dans un arc parabolique toutes les 1,5 secondes, émettant de minuscules particules de poussière à l'atterrissage.",
-            pt: "Um herói retro em pixel salta em um arco parabólico a cada 1,5 segundos, emitindo minúsculas partículas de poeira ao aterrissar.",
-            ko: "레트로 픽셀 영웅이 1.5초마다 포물선을 그리며 도약하고, 착지할 때 미세한 먼지 입자를 뿜어냅니다.",
-            zh: "一个复古像素英雄每1.5秒以抛物线弧度跃起，在落地时发射微小的尘埃粒子。"
         },
         author: "QuickLog-Solo",
         devOnly: true,

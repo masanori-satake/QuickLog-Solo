@@ -12,22 +12,10 @@ export default class CrabAlien extends AnimationBase {
         name: {
             en: "Crab-Shaped Alien Metronome",
             ja: "インベーダー",
-            de: "Krabben-Alien-Metronom",
-            es: "Metrónomo alienígena con forma de cangrejo",
-            fr: "Métronome extraterrestre en forme de crabe",
-            pt: "Metrônomo alienígena em forma de caranguejo",
-            ko: "게 모양 외계인 메트로놈",
-            zh: "蟹形外星人节拍器"
         },
         description: {
             en: "An 8-bit crab-like silhouette swings left and right, toggling limbs every 400ms like a rhythmic pendulum.",
             ja: "8ビットのカニ型宇宙人が400msごとに腕の開閉を繰り返し、中央を基準に左右へ振り子のようにスライドします。",
-            de: "Eine 8-Bit-Krabben-Silhouette schwingt nach links und rechts und schaltet alle 400 ms wie ein rhythmisches Pendel die Gliedmaßen um.",
-            es: "Una silueta similar a un cangrejo de 8 bits se balancea de izquierda a derecha, alternando extremidades cada 400 ms como un péndulo rítmico.",
-            fr: "Une silhouette de crabe 8 bits balance de gauche à droite, alternant les membres toutes les 400 ms comme un pendule rythmique.",
-            pt: "Uma silhueta de caranguejo de 8 bits balança para a esquerda e para a direita, alternando os membros a cada 400 ms como um pêndulo rítmico.",
-            ko: "8비트 게 모양 실루엣이 왼쪽과 오른쪽으로 흔들리며, 리드미컬한 진자처럼 400ms마다 팔다리를 전환합니다.",
-            zh: "一个8位蟹状剪影左右摆动，每400毫秒切换一次肢体，就像一个有节奏的钟摆。"
         },
         author: "QuickLog-Solo",
         devOnly: true,

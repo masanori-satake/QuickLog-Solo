@@ -6,22 +6,10 @@ export default class TestPattern extends AnimationBase {
         name: {
             en: "Verification Pattern",
             ja: "動作確認用パターン",
-            de: "Verifizierungsmuster",
-            es: "Patrón de verificación",
-            fr: "Motif de vérification",
-            pt: "Padrão de verificação",
-            ko: "동작 확인용 패턴",
-            zh: "验证模式"
         },
         description: {
             en: "A high-visibility static pattern for bit-perfect visual verification. (Excluded from release)",
             ja: "ビット単位での完全一致を確認するための、視認性の高い完全に静止したパターンです。（製品版には含まれません）",
-            de: "Ein hochsichtbares statisches Muster für eine bitgenaue visuelle Verifizierung. (Nicht im Release enthalten)",
-            es: "Un patrón estático de alta visibilidad para una verificación visual perfecta. (Excluido del lanzamiento)",
-            fr: "Un motif statique à haute visibilité pour une vérification visuelle parfaite bit à bit. (Exclu de la version finale)",
-            pt: "Um padrão estático de alta visibilidade para verificação visual perfecta bit a bit. (Excluído do lançamento)",
-            ko: "비트 단위의 완전 일치를 확인하기 위한, 시인성이 높은 완전히 정지된 패턴입니다. (릴리스 제외)",
-            zh: "用于位对位完全一致验证的高可见性静态模式。（不包含在发布版本中）"
         },
         author: "QuickLog-Solo",
         devOnly: true,

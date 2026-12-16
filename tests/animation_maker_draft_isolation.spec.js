@@ -54,7 +54,7 @@ test.describe('QL-Animation Maker Draft Isolation and Apply Workflow', () => {
 
     test('should NOT write changes to production storage or production IndexedDB until Apply is clicked', async ({ page }) => {
         // 1. Load QL-Animation Maker
-        await page.goto('/projects/animation-maker/index.html?lang=en&theme=dark');
+        await page.goto('/projects/animation-maker/index.html?theme=dark');
         await page.waitForSelector('#maker-app');
         await page.waitForSelector('body.app-initialized');
 

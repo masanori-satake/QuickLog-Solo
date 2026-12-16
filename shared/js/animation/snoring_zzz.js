@@ -12,22 +12,10 @@ export default class SnoringZzz extends AnimationBase {
         name: {
             en: "Zzz...",
             ja: "Zzz...",
-            de: "Zzz...",
-            es: "Zzz...",
-            fr: "Zzz...",
-            pt: "Zzz...",
-            ko: "Zzz...",
-            zh: "Zzz..."
         },
         description: {
             en: "Manga-style floating 'Z', 'z', and '.' symbols with gentle swaying motion for standby state.",
             ja: "待機状態中に、漫画でおなじみの「Z」「z」「.」やスヤスヤ泡がゆらゆらと斜め上に浮遊するアニメーションです。",
-            de: "Manga-artige schwebende 'Z'-, 'z'- und '.'-Symbole mit sanfter Wiegebewegung für den Standby-Zustand.",
-            es: "Símbolos 'Z', 'z' y '.' de estilo manga flotando suavemente para el estado de reposo.",
-            fr: "Symboles 'Z', 'z' et '.' flottants de style manga avec un mouvement de balancement doux pour l'état de veille.",
-            pt: "Símbolos 'Z', 'z' e '.' no estilo mangá flutuando suavemente para o estado de espera.",
-            ko: "대기 상태 동안 만화 스타일의 'Z', 'z', '.' 및 거품 기호가 대각선 위로 수줍게 떠오릅니다.",
-            zh: "漫画风格的 'Z'、'z' 和 '.' 符号在待机状态下缓缓斜向上方飘动。"
         },
         author: "QuickLog-Solo",
         rewindable: true

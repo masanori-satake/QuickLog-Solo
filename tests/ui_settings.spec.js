@@ -20,19 +20,16 @@ test.describe('UI and General Settings', () => {
         await page.waitForSelector('.category-btn');
     });
 
-    test('should persist language setting across reloads', async ({ page }) => {
+    test('should follow browser language without a manual switcher', async ({ page }) => {
         await page.click('#settings-toggle');
-        await page.waitForSelector('#language-select', { state: 'visible' });
-
-        await page.selectOption('#language-select', 'ja');
-        await expect(page.locator('h2[data-i18n="settings"]')).toHaveText('設定');
+        await expect(page.locator('#language-select')).toHaveCount(0);
+        await expect(page.locator('h2[data-i18n="settings"]')).toHaveText('Settings');
 
         await page.reload();
         await page.waitForSelector('.category-btn');
 
         await page.click('#settings-toggle');
-        await expect(page.locator('#language-select')).toHaveValue('ja', { timeout: 10000 });
-        await expect(page.locator('h2[data-i18n="settings"]')).toHaveText('設定');
+        await expect(page.locator('h2[data-i18n="settings"]')).toHaveText('Settings');
     });
 
     test('should persist theme setting and apply correct CSS classes', async ({ page }) => {

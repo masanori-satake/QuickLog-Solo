@@ -26,7 +26,6 @@ import {
     SETTING_KEY_PAUSE_ANIMATION,
     SETTING_KEY_PAUSE_THEME,
     SETTING_KEY_ALWAYS_ON_TOP,
-    SETTING_KEY_LANGUAGE,
     SETTING_KEY_REPORT_SETTINGS,
     SETTING_KEY_TIMER_HEIGHT,
     SETTING_KEY_CATEGORY_LAYOUT,
@@ -138,7 +137,6 @@ const ID_FONT_WEIGHT_SELECT = 'font-weight-select';
 const ID_ANIMATION_SELECT = 'animation-select';
 const ID_PAUSE_ANIMATION_SELECT = 'pause-animation-select';
 const ID_PAUSE_THEME_PALETTE = 'pause-theme-palette';
-const ID_LANGUAGE_SELECT = 'language-select';
 const ID_TIMER_HEIGHT_SELECT = 'timer-height-select';
 const ID_CATEGORY_LAYOUT_SELECT = 'category-layout-select';
 const ID_CATEGORY_LIST = 'category-list';
@@ -597,7 +595,7 @@ const FONTS = [
     {
         name: 'Roboto / Noto Sans JP',
         value: "'Roboto', 'Noto Sans JP', 'Noto Sans KR', 'Noto Sans SC', 'Noto Sans Symbols', sans-serif",
-        lang: ['ja', 'en', 'de', 'es', 'fr', 'pt'],
+        lang: ['ja', 'en'],
     },
     {
         name: 'Dela Gothic One',
@@ -610,39 +608,29 @@ const FONTS = [
         lang: ['ja'],
     },
     {
-        name: 'Roboto / Noto Sans KR',
-        value: "'Roboto', 'Noto Sans KR', 'Noto Sans JP', 'Noto Sans SC', 'Noto Sans Symbols', sans-serif",
-        lang: ['ko'],
-    },
-    {
-        name: 'Roboto / Noto Sans SC',
-        value: "'Roboto', 'Noto Sans SC', 'Noto Sans JP', 'Noto Sans KR', 'Noto Sans Symbols', sans-serif",
-        lang: ['zh'],
-    },
-    {
         name: 'Inter',
         value: "'Inter', 'Noto Sans JP', 'Noto Sans KR', 'Noto Sans SC', 'Noto Sans Symbols', sans-serif",
-        lang: ['ja', 'en', 'de', 'es', 'fr', 'pt', 'ko', 'zh'],
+        lang: ['ja', 'en'],
     },
     {
         name: 'Montserrat',
         value: "'Montserrat', 'Noto Sans JP', 'Noto Sans KR', 'Noto Sans SC', 'Noto Sans Symbols', sans-serif",
-        lang: ['ja', 'en', 'de', 'es', 'fr', 'pt', 'ko', 'zh'],
+        lang: ['ja', 'en'],
     },
     {
         name: 'Open Sans',
         value: "'Open Sans', 'Noto Sans JP', 'Noto Sans KR', 'Noto Sans SC', 'Noto Sans Symbols', sans-serif",
-        lang: ['ja', 'en', 'de', 'es', 'fr', 'pt', 'ko', 'zh'],
+        lang: ['ja', 'en'],
     },
     {
         name: 'Ubuntu',
         value: "'Ubuntu', 'Noto Sans JP', 'Noto Sans KR', 'Noto Sans SC', 'Noto Sans Symbols', sans-serif",
-        lang: ['ja', 'en', 'de', 'es', 'fr', 'pt', 'ko', 'zh'],
+        lang: ['ja', 'en'],
     },
     {
         name: 'font-system',
         value: 'system-ui, -apple-system, "Noto Sans Symbols", sans-serif',
-        lang: ['ja', 'en', 'de', 'es', 'fr', 'pt', 'ko', 'zh'],
+        lang: ['ja', 'en'],
     },
 ];
 
@@ -729,7 +717,7 @@ async function openHistoryActionModal(log) {
             await splitHistoryItem(log.id);
         } catch (err) {
             console.error('Failed to split history item:', err);
-            alert(t('alert-error') || 'Operation failed');
+            showToast(t('alert-error') || 'Operation failed');
         } finally {
             modal.classList.add('hidden');
             await syncState();
@@ -743,7 +731,7 @@ async function openHistoryActionModal(log) {
                 await deleteHistoryItem(log.id);
             } catch (err) {
                 console.error('Failed to delete history item:', err);
-                alert(t('alert-error') || 'Operation failed');
+                showToast(t('alert-error') || 'Operation failed');
             } finally {
                 modal.classList.add('hidden');
                 await syncState();
@@ -1605,8 +1593,7 @@ async function syncState() {
     }
     activeTask = state.activeTask;
 
-    const lang = state.language || 'auto';
-    setLanguage(lang);
+    setLanguage();
     applyLanguage();
     updateBackupUI();
 
@@ -1628,9 +1615,6 @@ async function syncState() {
     const seasonal = getSeasonalPauseDefaults();
     currentPauseAnimation = state.pauseAnimation || seasonal.pauseAnimation;
     currentPauseTheme = state.pauseTheme || seasonal.pauseTheme;
-
-    const langSelect = getEl(ID_LANGUAGE_SELECT);
-    if (langSelect) langSelect.value = state.language || 'auto';
 
     // Apply report settings
     if (state.reportSettings) {
@@ -1654,7 +1638,7 @@ async function syncState() {
     updateFontSelect();
 
     // Ensure the selected font is valid for the current language, or fallback
-    const currentLang = lang === 'auto' ? detectBrowserLanguage() : lang;
+    const currentLang = detectBrowserLanguage();
     const filteredFonts = FONTS.filter((f) => f.lang.includes(currentLang));
     const fontToApply = filteredFonts.some((f) => f.value === state.font) ? state.font : filteredFonts[0].value;
     applyFont(fontToApply);
@@ -2992,7 +2976,9 @@ function showConfirm(message) {
         const cancelBtn = getEl(ID_CONFIRM_CANCEL_BTN);
 
         if (!modal || !msgEl || !okBtn || !cancelBtn) {
-            resolve(confirm(message));
+            // 自前モーダルが無い環境では標準 confirm() に頼らず、実行しない側に倒す
+            console.warn('QuickLog-Solo: confirm modal not found:', message);
+            resolve(false);
             return;
         }
 
@@ -3196,16 +3182,14 @@ async function launchOrFocusTab(localPath, fallbackUrl, params, windowName) {
 }
 
 /**
- * Helper to launch editor with standard parameters (language, theme, from: 'app').
+ * Helper to launch editor with standard parameters (theme, from: 'app').
  * @param {string} localPath - Path inside Chrome Extension.
  * @param {string} fallbackUrl - Relative/absolute path on standard web.
  * @param {string} windowName - Target window name.
  */
 function launchEditor(localPath, fallbackUrl, windowName) {
-    const lang = getLanguage();
     const resolvedTheme = document.body.classList.contains('theme-dark') ? 'dark' : 'light';
     const params = {
-        lang,
         theme: resolvedTheme,
         from: 'app',
     };
@@ -4370,13 +4354,12 @@ function setupEventListeners() {
         if (typeof chrome === 'undefined' || !chrome.runtime || !chrome.runtime.id) {
             return;
         }
-        const lang = getLanguage();
         const resolvedTheme = document.body.classList.contains('theme-dark') ? 'dark' : 'light';
 
         launchOrFocusTab(
             'projects/animation-maker/index.html',
             '../animation-maker/index.html',
-            { lang, theme: resolvedTheme },
+            { theme: resolvedTheme },
             'quicklog_animation_maker'
         );
     });
@@ -4425,7 +4408,7 @@ function setupEventListeners() {
                     showToast(t('test-notification-message'));
                 } catch (err) {
                     console.error('PWA Notification creation failed:', err);
-                    alert(t('alert-error') || 'Notification creation failed');
+                    showToast(t('alert-error') || 'Notification creation failed');
                 }
             };
 
@@ -4437,16 +4420,16 @@ function setupEventListeners() {
                     if (permission === 'granted') {
                         sendPWANotif();
                     } else {
-                        alert(t('alarm-editor-note-extension-only') || 'Notification permission denied');
+                        showToast(t('alarm-editor-note-extension-only') || 'Notification permission denied');
                     }
                 } catch (err) {
                     console.error('Notification permission request failed:', err);
                 }
             } else {
-                alert(t('alarm-editor-note-extension-only') || 'Notification permission denied');
+                showToast(t('alarm-editor-note-extension-only') || 'Notification permission denied');
             }
         } else {
-            alert(t('alert-error') || 'Notifications not supported');
+            showToast(t('alert-error') || 'Notifications not supported');
         }
     });
 
@@ -4463,24 +4446,6 @@ function setupEventListeners() {
     };
 
     // Settings listeners
-    getEl(ID_LANGUAGE_SELECT)?.addEventListener('change', async (e) => {
-        const lang = e.target.value;
-        await dbPut(STORE_SETTINGS, { key: SETTING_KEY_LANGUAGE, value: lang });
-        setLanguage(lang);
-        applyLanguage();
-        updateBackupUI();
-
-        // Update selectors based on the new language
-        await updateAnimationSelect();
-        updateFontSelect();
-        // Save the font change if updateFontSelect had to fallback
-        const newFontValue = getEl(ID_FONT_SELECT).value;
-        await dbPut(STORE_SETTINGS, { key: SETTING_KEY_FONT, value: newFontValue });
-
-        await updateUI();
-        broadcastSync();
-    });
-
     getEl(ID_THEME_SELECT)?.addEventListener('change', async (e) => {
         const theme = e.target.value;
         await dbPut(STORE_SETTINGS, { key: SETTING_KEY_THEME, value: theme });
@@ -4560,7 +4525,7 @@ function setupEventListeners() {
                     broadcastSync();
                 } catch (err) {
                     console.error('Initial sync failed:', err);
-                    alert(t('alert-import-error') || 'Sync failed');
+                    showToast(t('alert-import-error') || 'Sync failed');
                     await dbPut(STORE_SETTINGS, { key: SETTING_KEY_SESSION_SYNC, value: false });
                     e.target.checked = false;
                     await syncState();

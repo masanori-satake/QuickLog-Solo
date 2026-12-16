@@ -1,9 +1,11 @@
 import { test, expect } from '@playwright/test';
 
+test.use({ locale: 'ja-JP' });
+
 test.describe('Category Editor Tag Box', () => {
   test.beforeEach(async ({ context, page }) => {
     await context.grantPermissions(['clipboard-read', 'clipboard-write']);
-    await page.goto('http://localhost:8080/projects/category-editor/index.html?lang=ja');
+    await page.goto('http://localhost:8080/projects/category-editor/index.html');
     await page.waitForSelector('.category-item');
 
     // Clear categories using evaluate to ensure a clean state for every test
@@ -160,8 +162,9 @@ test.describe('Category Editor Tag Box', () => {
     await expect(page.locator('#global-tag-list .tag-pill')).toHaveCount(1);
 
     // Click Clear All button
-    page.on('dialog', dialog => dialog.accept());
     await page.click('#clear-all-btn');
+    // 自前確認ダイアログで OK を押す
+    await page.click('#confirm-ok-btn');
 
     // Tag Box should be empty
     await expect(page.locator('#global-tag-list .tag-pill')).toHaveCount(0);
@@ -216,8 +219,9 @@ test.describe('Category Editor Tag Box', () => {
     await expect(page.locator('#global-tag-list .tag-pill')).toHaveCount(2);
 
     // Delete selected category (CatA)
-    page.on('dialog', dialog => dialog.accept());
     await page.click('#delete-selected-btn');
+    // 自前確認ダイアログで OK を押す
+    await page.click('#confirm-ok-btn');
 
     // Tag Box should now only have tagB
     await expect(page.locator('#global-tag-list .tag-pill')).toHaveCount(1);

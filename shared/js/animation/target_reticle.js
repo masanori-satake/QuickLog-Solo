@@ -13,22 +13,10 @@ export default class TargetReticle extends AnimationBase {
         name: {
             en: "Target Reticle & Shadow Silhouette",
             ja: "ターゲット照準と黒い影",
-            de: "Zielabsehen & Schattensilhouette",
-            es: "Retícula de objetivo y silueta de sombra",
-            fr: "Réticule de cible et silhouette d'ombre",
-            pt: "Retículo do alvo e silhueta de sombra",
-            ko: "표적 조준경과 검은 그림자",
-            zh: "目标十字线与影子剪影"
         },
         description: {
             en: "A circular pixel crosshair drifts smoothly in a figure-8 loop, while a dark shadow silhouette's sharp eyes blink in the background.",
             ja: "円形のドット照準器が8の字の軌道を描いて浮遊し、背後に現れた黒い人物の鋭い目が2秒周期で明滅します。",
-            de: "Ein kreisförmiges Pixel-Fadenkreuz driftet sanft in einer Acht-Schleife, während die scharfen Augen einer dunklen Schattensilhouette im Hintergrund blinken.",
-            es: "Una retícula de píxeles circular se desplaza suavemente en un bucle en forma de 8, mientras los ojos afilados de una silueta de sombra parpadean en el fondo.",
-            fr: "Un réticule circulaire en pixel dérive doucement en forme de 8, tandis que les yeux aiguisés d'une silhouette d'ombre clignotent en arrière-plan.",
-            pt: "Um retículo circular de pixel flutua suavemente em uma trajetória de 8, enquanto os olhos afiados de uma silhueta de sombra piscam ao fundo.",
-            ko: "원형 픽셀 조준경이 8자 궤도를 그리며 떠돌고, 배경 속 검은 실루엣의 날카로운 눈빛이 2초마다 깜박입니다.",
-            zh: "一个圆形的像素十字准星在8字形循环中平滑漂移，而背景中黑影剪影的敏锐眼睛每2秒闪烁一次。"
         },
         author: "QuickLog-Solo",
         devOnly: true,

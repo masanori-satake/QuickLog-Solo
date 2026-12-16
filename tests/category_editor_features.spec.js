@@ -3,7 +3,7 @@ import { test, expect } from '@playwright/test';
 test.describe('Category Editor Features', () => {
   test.beforeEach(async ({ page }) => {
     // Navigate to the Category Editor
-    await page.goto('http://localhost:8080/projects/category-editor/index.html?lang=en');
+    await page.goto('http://localhost:8080/projects/category-editor/index.html');
     // Ensure the app is loaded
     await page.waitForSelector('.category-item');
   });
@@ -78,8 +78,9 @@ test.describe('Category Editor Features', () => {
     await page.keyboard.up('Control');
 
     // Click global delete button
-    page.on('dialog', dialog => dialog.accept()); // Handle confirmation
     await page.click('#delete-selected-btn');
+    // 自前確認ダイアログで OK を押す
+    await page.click('#confirm-ok-btn');
 
     // Verify items are deleted
     await expect(items).toHaveCount(initialCount - 2);

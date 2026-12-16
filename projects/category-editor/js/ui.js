@@ -81,6 +81,32 @@ export function initUI(state, elements) {
         return key;
     }
 
+    // 自前確認ダイアログ（index.html の #confirm-modal）。
+    // ブラウザ標準の confirm() は使わない。モーダルが無い場合は実行しない側（false）に倒す。
+    function showConfirm(message) {
+        return new Promise((resolve) => {
+            const modal = document.getElementById('confirm-modal');
+            const msgEl = document.getElementById('confirm-message');
+            const okBtn = document.getElementById('confirm-ok-btn');
+            const cancelBtn = document.getElementById('confirm-cancel-btn');
+            if (!modal || !msgEl || !okBtn || !cancelBtn) {
+                console.warn('QuickLog-Solo: confirm modal not found:', message);
+                resolve(false);
+                return;
+            }
+            msgEl.textContent = message;
+            modal.classList.remove('hidden');
+            const cleanup = (result) => {
+                modal.classList.add('hidden');
+                okBtn.onclick = null;
+                cancelBtn.onclick = null;
+                resolve(result);
+            };
+            okBtn.onclick = () => cleanup(true);
+            cancelBtn.onclick = () => cleanup(false);
+        });
+    }
+
     function renderCategoryList() {
         categoryListEl.replaceChildren();
         state.categories.forEach((cat, idx) => {
@@ -222,10 +248,11 @@ export function initUI(state, elements) {
         deleteIcon.textContent = 'delete';
         deleteBtn.appendChild(deleteIcon);
         deleteBtn.appendChild(document.createTextNode(' ' + t('delete')));
-        deleteBtn.onclick = (event) => {
+        deleteBtn.onclick = async (event) => {
             event.stopPropagation();
             const cat = state.categories[idx];
-            if (confirm(t('confirm-delete-category', { name: cat.name }))) {
+            menu.remove();
+            if (await showConfirm(t('confirm-delete-category', { name: cat.name }))) {
                 if (state.recordAction) state.recordAction();
                 state.categories.splice(idx, 1);
                 state.selectedIndices = state.selectedIndices
@@ -237,7 +264,6 @@ export function initUI(state, elements) {
                 renderDetail();
                 renderGlobalTagBox();
             }
-            menu.remove();
         };
 
         menu.appendChild(duplicateBtn);
@@ -890,9 +916,9 @@ export function initUI(state, elements) {
         categoryListEl.scrollTop = categoryListEl.scrollHeight;
     });
 
-    deleteSelectedBtn.addEventListener('click', () => {
+    deleteSelectedBtn.addEventListener('click', async () => {
         if (state.selectedIndices.length === 0) return;
-        if (confirm(t('confirm-delete-selected', { count: state.selectedIndices.length }))) {
+        if (await showConfirm(t('confirm-delete-selected', { count: state.selectedIndices.length }))) {
             if (state.recordAction) state.recordAction();
             const selectedSet = new Set(state.selectedIndices);
             state.categories = state.categories.filter((_, idx) => !selectedSet.has(idx));
@@ -1028,8 +1054,8 @@ export function initUI(state, elements) {
         updateAnimationInfo();
     });
 
-    clearAllBtn.addEventListener('click', () => {
-        if (confirm(t('confirm-clear-all'))) {
+    clearAllBtn.addEventListener('click', async () => {
+        if (await showConfirm(t('confirm-clear-all'))) {
             if (state.recordAction) state.recordAction();
             state.categories = [];
             state.selectedIndices = [];

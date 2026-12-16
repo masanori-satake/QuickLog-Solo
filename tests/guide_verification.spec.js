@@ -25,8 +25,11 @@ test.describe('Quick Start Guide Verification', () => {
     }
   });
 
+  test.describe('Japanese locale', () => {
+    test.use({ locale: 'ja-JP' });
+
   test('should display screenshots correctly in Japanese', async ({ page }) => {
-    await page.goto(`/projects/web/guide.html?lang=ja`);
+    await page.goto(`/projects/web/guide.html`);
 
     const imgMain = page.locator('#img-main');
     await expect(imgMain).toHaveAttribute('src', 'shared/assets/guide/01_main_ja.png');
@@ -41,9 +44,10 @@ test.describe('Quick Start Guide Verification', () => {
     const imgBackup = page.locator('#img-backup');
     await expect(imgBackup).toHaveAttribute('src', 'shared/assets/guide/04_settings_backup_ja.png');
   });
+  });
 
   test('should display screenshots correctly in English', async ({ page }) => {
-    await page.goto(`/projects/web/guide.html?lang=en`);
+    await page.goto(`/projects/web/guide.html`);
 
     const imgMain = page.locator('#img-main');
     await expect(imgMain).toHaveAttribute('src', 'shared/assets/guide/01_main_en.png');

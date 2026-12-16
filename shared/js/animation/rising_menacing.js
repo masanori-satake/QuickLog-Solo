@@ -12,22 +12,10 @@ export default class RisingMenacing extends AnimationBase {
         name: {
             en: "Rising Menacing Onomatopoeia",
             ja: "ゴゴゴゴ…",
-            de: "Aufsteigendes Bedrohliches Onomatopoetikum",
-            es: "Onomatopeya amenazante ascendente",
-            fr: "Onomatopée menaçante montante",
-            pt: "Onomatopeia ameaçadora ascendente",
-            ko: "솟구치는 위압감 고고고고",
-            zh: "冉冉升起的威胁拟声词"
         },
         description: {
             en: "Pixelated Japanese character symbols ('ゴ') generate at the bottom, floating upward and scaling up while fading.",
             ja: "画面の下端からドット絵の「ゴ」の文字が無限に湧き上がり、回転・拡大しながらゆっくりと上空へ消えていきます。",
-            de: "Pixelierte japanische Symbole ('ゴ') entstehen am unteren Rand, schweben nach oben und vergrößern sich, während sie verblassen.",
-            es: "Símbolos de caracteres japoneses pixelados ('ゴ') se generan en la parte inferior, flotando hacia arriba y escalando mientras se desvanecen.",
-            fr: "Des symboles de caractères japonais pixelisés ('ゴ') sont générés en bas, flottant vers le haut et augmentant de taille tout en s'estompant.",
-            pt: "Símbolos de caracteres japoneses pixelados ('ゴ') são gerados na parte inferior, flutuando para cima e aumentando de tamanho enquanto desaparecem.",
-            ko: "도트 스타일의 일본어 만화 효과음('ゴ')이 바닥에서 생성되어, 위로 떠오르며 크기가 커지고 서서히 사라집니다.",
-            zh: "像素化的日文字符符号（'ゴ'）在底部产生，向上漂浮并放大，同时逐渐淡出。"
         },
         author: "QuickLog-Solo",
         devOnly: true,

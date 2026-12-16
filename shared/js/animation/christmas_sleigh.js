@@ -22,22 +22,10 @@ export default class ChristmasSleigh extends AnimationBase {
         name: {
             en: "Santa's Sleigh",
             ja: 'サンタのそり',
-            de: 'Weihnachtsschlitten',
-            es: 'Trineo de Santa',
-            fr: 'Traîneau du Père Noël',
-            pt: 'Trenó do Papai Noel',
-            ko: '산타의 썰매',
-            zh: '圣诞老人的雪橇'
         },
         description: {
             en: "Santa's sleigh pulled by a reindeer glides across the night sky, leaving a trail of twinkling stardust.",
             ja: 'トナカイに引かれたサンタのそりが、きらめく星屑の軌跡を残しながら夜空を横切る待機用アニメーション。',
-            de: 'Der Schlitten des Weihnachtsmanns gleitet, von einem Rentier gezogen, über den Nachthimmel und hinterlässt eine Spur aus Sternenstaub.',
-            es: 'El trineo de Santa, tirado por un reno, cruza el cielo nocturno dejando una estela de polvo de estrellas.',
-            fr: 'Le traîneau du Père Noël, tiré par un renne, traverse le ciel nocturne en laissant une traînée de poussière d’étoiles.',
-            pt: 'O trenó do Papai Noel, puxado por uma rena, cruza o céu noturno deixando um rastro de poeira de estrelas.',
-            ko: '순록이 끄는 산타의 썰매가 반짝이는 별가루를 남기며 밤하늘을 가로지르는 대기용 애니메이션.',
-            zh: '驯鹿拉着圣诞老人的雪橇划过夜空，身后留下一串闪烁的星尘。'
         },
         author: 'QuickLog-Solo',
         rewindable: true

@@ -13,22 +13,10 @@ export default class HalloweenJack extends AnimationBase {
         name: {
             en: "Halloween",
             ja: "ハロウィン",
-            de: "Halloween",
-            es: "Halloween",
-            fr: "Halloween",
-            pt: "Halloween",
-            ko: "할로윈",
-            zh: "万圣节"
         },
         description: {
             en: "A flickering carved Jack-o'-lantern on the left with fluttering bats on the right.",
             ja: "左側にロウソクの火が揺らめくジャック・オー・ランタン、右側にパタパタ飛び交うコウモリを描画する待機用アニメーション。",
-            de: "Ein flackernder Kürbis-Kopf (Jack-o'-lantern) links mit flatternden Fledermäusen rechts.",
-            es: "Una calabaza de Halloween (Jack-o'-lantern) con vela parpadeante a la izquierda y murciélagos volando a la derecha.",
-            fr: "Une citrouille d'Halloween (Jack-o'-lantern) scintillante à gauche avec des chauves-souris voletant à droite.",
-            pt: "Uma abóbora de Halloween (Jack-o'-lantern) tremeluzente à esquerda com morcegos esvoaçantes à direita.",
-            ko: "왼쪽에는 촛불이 일렁이는 잭오랜턴과 오른쪽에는 팔딱거리는 박쥐들이 떠다닙니다.",
-            zh: "左侧是烛光摇曳的南瓜灯，右侧是上下扑腾的蝙蝠。"
         },
         author: "QuickLog-Solo",
         rewindable: true
