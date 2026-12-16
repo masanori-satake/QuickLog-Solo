@@ -18,6 +18,9 @@ on:
       - 'eslint.config.js'
       - '.stylelintrc.json'
       - '.markdownlint.json'
+      # pre-commit autoupdate PR（.pre-commit-config.yaml のみの変更）でも
+      # 必須チェック Validate & Build が走るようにする
+      - '.pre-commit-config.yaml'
   # PR コメント（/ai-fix・/ai-bump）による push 後に CI を再実行するため
   workflow_dispatch:
 
