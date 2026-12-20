@@ -8,7 +8,7 @@
 - ストア: Microsoft Edge Add-ons
 - Edge 製品 ID（Partner Center）: `d73d6929-3d41-4d7c-863f-f73c5ee2fcd1`
 - カテゴリ: Productivity（仕事効率化）（ストア側の現行値と未照合。提出時に照合する）
-- プライバシーポリシー: `https://masanori-satake.github.io/QuickLog-Solo/projects/web/policy.html` （`projects/web/policy.html`）
+- プライバシーポリシー: `https://masanori-satake.github.io/QuickLog-Solo/projects/web/privacy.html` （`projects/web/privacy.html`）
 
 ## 名前
 
@@ -83,7 +83,7 @@ Microsoft Edge Add-ons（Partner Center）のプライバシー関連入力（�
 - 外部通信（ユーザーが望んだ場合のみ）: 非 PWA 画面で「設定引き継ぎ用コード」のアコーディオンを開いた際のみ、端末上でエンドツーエンド暗号化（AES-GCM 256-bit）された設定・カテゴリ・アラームが Pusher（`https://*.pusher.com` / `wss://*.pusher.com`）を中継して一時的に通信される。有効期限3分、サーバー上に永続保存されず、復号は受信側端末でのみ可能。これ以外の外部通信、テレメトリ、アクセス解析、広告トラッカーはない。
 - リモートコード: 使用しない（同梱コードのみで動作）。
 - 権限の理由: `sidePanel` はサイドパネル UI の表示のため。`storage` / `unlimitedStorage` は作業ログと設定をブラウザ内に保持するため。`alarms` / `notifications` は設定時刻のアラームと通知のため。`tabs` は PWA 画面を開く・既存タブへ切り替える操作のため（閲覧履歴の収集は行わない）。ホスト権限 `https://*.pusher.com/` は上記・設定引き継ぎの中継通信のためだけに使う。
-- プライバシーポリシー URL: `https://masanori-satake.github.io/QuickLog-Solo/projects/web/policy.html` （`projects/web/policy.html`）
+- プライバシーポリシー URL: `https://masanori-satake.github.io/QuickLog-Solo/projects/web/privacy.html` （`projects/web/privacy.html`）
 
 ## 提出時チェック
 

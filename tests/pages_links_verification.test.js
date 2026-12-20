@@ -15,6 +15,7 @@ describe('GitHub Pages Links & Asset Verification', () => {
             'projects/web/guide.html',
             'projects/web/transparency.html',
             'projects/web/policy.html',
+            'projects/web/privacy.html',
             'projects/category-editor/index.html',
             'projects/alarm-editor/index.html',
             'projects/animation-maker/index.html',
@@ -65,6 +66,7 @@ describe('GitHub Pages Links & Asset Verification', () => {
                 'projects/alarm-editor/': 2,
                 'projects/animation-maker/': 2,
                 'projects/studio/': 2,
+                'projects/web/privacy.html': 1,
             },
             'projects/app/js/app.js': {
                 'projects/category-editor/': 1,

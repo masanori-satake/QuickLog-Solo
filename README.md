@@ -1,7 +1,7 @@
-[![version](https://img.shields.io/badge/version-1.51.5-blue)](projects/app/manifest.json)
+[![version](https://img.shields.io/badge/version-1.51.6-blue)](projects/app/manifest.json)
 [![Chrome Web Store](https://img.shields.io/chrome-web-store/v/kllhfalcincleolgoepnailfjendigdh?logo=google-chrome&logoColor=white&label=Chrome%20Web%20Store)](https://chrome.google.com/webstore/detail/kllhfalcincleolgoepnailfjendigdh)
 [![License](https://img.shields.io/badge/license-MIT-green)](LICENSE)
-[![Privacy: Local by default](https://img.shields.io/badge/Privacy-Local%20by%20default-brightgreen)](#en-privacy)
+[![Privacy: Local by default](https://img.shields.io/badge/Privacy-Local%20by%20default-brightgreen)](https://masanori-satake.github.io/QuickLog-Solo/projects/web/privacy.html)
 
 # <img src="shared/assets/icon.svg" alt="" width="32" style="vertical-align: middle; margin-right: 8px;"> QuickLog-Solo - 1-Sec Local Task Logger & Time Tracker
 
@@ -70,7 +70,7 @@ For automatic updates and easy installation, get QuickLog-Solo directly from the
 
 To try the latest unreleased features:
 
-1. Download the release package (`QuickLog-Solo-v1.51.5.zip`) from the [GitHub Releases](https://github.com/masanori-satake/QuickLog-Solo/releases) page and extract it.
+1. Download the release package (`QuickLog-Solo-v1.51.6.zip`) from the [GitHub Releases](https://github.com/masanori-satake/QuickLog-Solo/releases) page and extract it.
 2. Open your browser's extensions page (`chrome://extensions` or `edge://extensions`).
 3. Enable **Developer mode**.
 4. Click **Load unpacked** and select the extracted directory.
@@ -177,7 +177,7 @@ QuickLog-Solo は、Windows、macOS、ChromeOS / Chromebook、そしてネット
 
 未公開の最新機能を試す場合:
 
-1. [GitHub Releases](https://github.com/masanori-satake/QuickLog-Solo/releases) ページからリリースパッケージ（`QuickLog-Solo-v1.51.5.zip`）をダウンロードし、解凍します。
+1. [GitHub Releases](https://github.com/masanori-satake/QuickLog-Solo/releases) ページからリリースパッケージ（`QuickLog-Solo-v1.51.6.zip`）をダウンロードし、解凍します。
 2. ブラウザの拡張機能ページ（`chrome://extensions` または `edge://extensions`）を開きます。
 3. **デベロッパーモード**をオンにします。
 4. **「パッケージ化されていない拡張機能を読み込む」**をクリックし、解凍したフォルダを指定します。

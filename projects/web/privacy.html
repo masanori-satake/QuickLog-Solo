@@ -1,0 +1,240 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Privacy Policy / プライバシーポリシー - QuickLog-Solo</title>
+    <style>
+      :root { color-scheme: light dark; }
+      body {
+        font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+        margin: 0; line-height: 1.7;
+        background: #ffffff; color: #1a1c1e;
+      }
+      header {
+        background: #0d8f9f; color: #ffffff;
+        padding: 1rem 1.5rem; font-weight: bold;
+      }
+      header a { color: #ffffff; text-decoration: none; }
+      main { max-width: 800px; margin: 0 auto; padding: 1.5rem; }
+      h1 { color: #0d8f9f; border-bottom: 2px solid #0d8f9f; padding-bottom: 0.4rem; }
+      h2 { margin-top: 2rem; }
+      code { background: rgba(13, 143, 159, 0.12); padding: 0.1em 0.35em; border-radius: 4px; }
+      footer { text-align: center; padding: 2rem 1rem; opacity: 0.75; }
+      @media (prefers-color-scheme: dark) {
+        body { background: #14181a; color: #e6e9ea; }
+        h1 { color: #4fc3cf; border-bottom-color: #4fc3cf; }
+        a { color: #4fc3cf; }
+      }
+    </style>
+  </head>
+  <body>
+    <header><a href="index.html">QuickLog-Solo</a></header>
+    <main>
+      <h1>Privacy Policy / プライバシーポリシー</h1>
+      <p>
+        Target extension / 対象拡張機能: QuickLog-Solo<br />
+        Last updated / 最終更新日: 2026-12-20<br />
+        Developer / 開発者: masanori-satake
+      </p>
+      <p><strong>Local by default / 標準はローカル（同期は任意・初期OFF）</strong></p>
+
+      <h2>English</h2>
+
+      <h3>1. Basic policy</h3>
+      <p>
+        The developer does not collect any user data. QuickLog-Solo contains
+        no telemetry, analytics, advertising, or tracking. By default it works
+        entirely on your device; the only communication is the opt-in and
+        user-initiated communication described in section 3.
+      </p>
+
+      <h3>2. Data handled and where it is stored</h3>
+      <p>
+        Your task logs, categories, settings, and alarms are stored in
+        IndexedDB inside your browser on your device. Custom animation data is
+        also kept in IndexedDB, with its metadata in
+        <code>chrome.storage.local</code>. In the web/PWA form, a small amount
+        of coordination data may be kept in the browser's
+        <code>localStorage</code>. Backups and CSV exports are written only
+        when you run them, to a local folder or file you choose.
+      </p>
+
+      <h3>3. External transmission</h3>
+      <ul>
+        <li>
+          <strong>Device sync (opt-in, off by default):</strong> only if you
+          explicitly enable it, settings, categories, alarms, business days,
+          the current/paused task state, deletion information, custom
+          animations, and recent history (up to 50 records) are stored in
+          <code>chrome.storage.sync</code>, the browser provider's account
+          sync storage, so they can be shared with your other browsers signed
+          in to the same profile. The developer never receives this data.
+        </li>
+        <li>
+          <strong>Settings transfer to the PWA (user-initiated):</strong> when
+          you open the settings-transfer section to move settings to the PWA
+          form, your settings, categories, and alarms are encrypted on your
+          device (AES-GCM 256-bit, with a key derived from a PIN) and relayed
+          through Pusher (<code>https://*.pusher.com</code> /
+          <code>wss://*.pusher.com</code>) with a three-minute expiration.
+          The relay cannot decrypt the payload, and it is not stored
+          permanently on the relay.
+        </li>
+        <li>
+          <strong>Google Fonts:</strong> when the font settings are shown or a
+          Google Font is selected, the extension requests the font stylesheet
+          and font files from Google Fonts
+          (<code>fonts.googleapis.com</code> / <code>fonts.gstatic.com</code>).
+          Only the font family being requested is sent; no logs or settings
+          are sent. If the request fails (for example offline), a local system
+          font is used instead.
+        </li>
+      </ul>
+      <p>No other external transmission takes place.</p>
+
+      <h3>4. Permissions and their purposes</h3>
+      <ul>
+        <li><code>sidePanel</code>: to show the task logger in Chrome's side panel.</li>
+        <li><code>storage</code> and <code>unlimitedStorage</code>: to store your logs and settings locally (IndexedDB and <code>chrome.storage.local</code>), and in <code>chrome.storage.sync</code> only when device sync is enabled.</li>
+        <li><code>alarms</code>: to schedule your alarms.</li>
+        <li><code>notifications</code>: to notify you when an alarm fires.</li>
+        <li><code>tabs</code>: to open the PWA form in a tab and to find and focus an already-open QuickLog tab. Browsing history is not collected.</li>
+        <li>Host permission <code>https://*.pusher.com/</code>: only for the encrypted settings transfer described in section 3.</li>
+      </ul>
+
+      <h3>5. Retention and deletion</h3>
+      <p>
+        Local data remains until you delete it in the extension, uninstall the
+        extension, or clear the browser's site/extension data. If device sync
+        is enabled, the synced copy remains in
+        <code>chrome.storage.sync</code> under your browser profile until you
+        clear it (the extension's maintenance section provides a way to clear
+        the synced data) or delete it through the browser provider's account
+        controls. Turning sync off stops further synchronisation from that
+        device.
+      </p>
+
+      <h3>6. Disclosure to third parties</h3>
+      <p>
+        The developer does not provide your data to third parties. The only
+        outside services involved are the ones described in section 3, which
+        operate at your direction: the browser provider's sync storage (only
+        when you enable sync), Pusher as an encrypted relay for settings
+        transfer (it cannot read the payload), and Google Fonts for font
+        files.
+      </p>
+
+      <h3>7. Changes to this policy</h3>
+      <p>
+        If this policy changes, the updated text will be published on this page
+        with a new last-updated date.
+      </p>
+
+      <h3>8. Contact</h3>
+      <p>
+        Questions about privacy are welcome via
+        <a href="https://github.com/masanori-satake/QuickLog-Solo/issues">GitHub Issues</a>.
+      </p>
+
+      <h2>日本語</h2>
+
+      <h3>1. 基本方針</h3>
+      <p>
+        開発者はユーザーデータを一切収集しません。QuickLog-Solo には
+        テレメトリ、アクセス解析、広告、追跡の仕組みはありません。
+        標準ではお使いの端末内だけで動作し、通信は第3節に記した
+        任意・利用者起点のものだけです。
+      </p>
+
+      <h3>2. 扱うデータと保存場所</h3>
+      <p>
+        作業ログ、カテゴリ、設定、アラームは、お使いの端末のブラウザ内の
+        IndexedDB に保存されます。カスタムアニメーションのデータも
+        IndexedDB に、そのメタデータは <code>chrome.storage.local</code> に
+        保存されます。Web／PWA 形式では、調整用の小さなデータがブラウザの
+        <code>localStorage</code> に置かれることがあります。バックアップや
+        CSV エクスポートは、利用者が実行した場合にのみ、指定した
+        ローカルのフォルダやファイルへ書き出されます。
+      </p>
+
+      <h3>3. 外部送信</h3>
+      <ul>
+        <li>
+          <strong>端末間同期（任意・初期OFF）:</strong> 利用者が明示的に
+          有効にした場合のみ、設定、カテゴリ、アラーム、営業日、
+          実行中・一時停止中のタスク状態、削除情報、カスタム
+          アニメーション、直近の履歴（最大50件）が、ブラウザ提供元の
+          アカウント同期ストレージである <code>chrome.storage.sync</code> に
+          保存され、同じプロフィールでログインしている他のブラウザと
+          共有されます。開発者がこのデータを受け取ることはありません。
+        </li>
+        <li>
+          <strong>PWA への設定移行（利用者起点）:</strong> PWA 形式へ
+          設定を移すために設定移行の項目を開くと、設定、カテゴリ、
+          アラームが端末上で暗号化され（AES-GCM 256ビット、PIN から
+          導出した鍵を使用）、3分の有効期限付きで Pusher
+          （<code>https://*.pusher.com</code> /
+          <code>wss://*.pusher.com</code>）を中継して送られます。
+          中継側では復号できず、中継先に恒常的に保存されることも
+          ありません。
+        </li>
+        <li>
+          <strong>Google Fonts:</strong> フォント設定を表示したときや
+          Google フォントを選択したとき、拡張機能は Google Fonts
+          （<code>fonts.googleapis.com</code> /
+          <code>fonts.gstatic.com</code>）へフォントのスタイルシートと
+          フォントファイルを要求します。送られるのは要求するフォント名
+          だけで、ログや設定は送られません。要求に失敗した場合
+          （オフラインなど）は、ローカルのシステムフォントが使われます。
+        </li>
+      </ul>
+      <p>これ以外の外部送信はありません。</p>
+
+      <h3>4. 権限の利用目的</h3>
+      <ul>
+        <li><code>sidePanel</code>: Chrome のサイドパネルに作業記録画面を表示するため。</li>
+        <li><code>storage</code> と <code>unlimitedStorage</code>: ログと設定をローカル（IndexedDB と <code>chrome.storage.local</code>）に保存するため。端末間同期を有効にした場合のみ <code>chrome.storage.sync</code> にも保存します。</li>
+        <li><code>alarms</code>: アラームを予約するため。</li>
+        <li><code>notifications</code>: アラームの時刻に通知するため。</li>
+        <li><code>tabs</code>: PWA 形式をタブで開くことと、すでに開いている QuickLog のタブを見つけて前面に出すため。閲覧履歴の収集はしません。</li>
+        <li>ホスト権限 <code>https://*.pusher.com/</code>: 第3節の暗号化された設定移行のためだけに使います。</li>
+      </ul>
+
+      <h3>5. 保持と削除</h3>
+      <p>
+        ローカルのデータは、拡張機能内で削除するか、拡張機能を
+        アンインストールするか、ブラウザのサイト／拡張機能データを
+        削除するまで残ります。端末間同期を有効にしている場合、同期された
+        コピーはブラウザプロフィール配下の <code>chrome.storage.sync</code> に
+        残ります。削除するには、拡張機能のメンテナンス項目にある同期
+        データの消去を使うか、ブラウザ提供元のアカウント管理から削除
+        してください。同期を OFF にすると、その端末からの同期は止まります。
+      </p>
+
+      <h3>6. 第三者提供</h3>
+      <p>
+        開発者がユーザーデータを第三者に提供することはありません。
+        関与する外部サービスは第3節のものだけです。いずれも利用者の
+        操作に基づくもので、ブラウザ提供元の同期ストレージ（同期を
+        有効にした場合のみ）、設定移行の暗号化中継としての Pusher
+        （中身は読めません）、フォントファイル提供としての Google Fonts
+        です。
+      </p>
+
+      <h3>7. ポリシーの変更</h3>
+      <p>
+        本ポリシーを変更する場合は、最終更新日を改めて本ページに
+        掲載します。
+      </p>
+
+      <h3>8. 問い合わせ</h3>
+      <p>
+        プライバシーに関するご質問は
+        <a href="https://github.com/masanori-satake/QuickLog-Solo/issues">GitHub Issues</a>
+        へお願いします。
+      </p>
+    </main>
+    <footer>&copy; 2026 masanori-satake</footer>
+  </body>
+</html>
