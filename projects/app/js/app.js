@@ -594,37 +594,37 @@ export function isPWAMode() {
 const FONTS = [
     {
         name: 'Roboto / Noto Sans JP',
-        value: "'Roboto', 'Noto Sans JP', 'Noto Sans KR', 'Noto Sans SC', 'Noto Sans Symbols', sans-serif",
+        value: "'Roboto', 'Noto Sans JP', 'Noto Sans Symbols', sans-serif",
         lang: ['ja', 'en'],
     },
     {
         name: 'Dela Gothic One',
-        value: "'Dela Gothic One', 'Noto Sans JP', 'Noto Sans KR', 'Noto Sans SC', 'Noto Sans Symbols', sans-serif",
+        value: "'Dela Gothic One', 'Noto Sans JP', 'Noto Sans Symbols', sans-serif",
         lang: ['ja'],
     },
     {
         name: 'Yusei Magic',
-        value: "'Yusei Magic', 'Noto Sans JP', 'Noto Sans KR', 'Noto Sans SC', 'Noto Sans Symbols', sans-serif",
+        value: "'Yusei Magic', 'Noto Sans JP', 'Noto Sans Symbols', sans-serif",
         lang: ['ja'],
     },
     {
         name: 'Inter',
-        value: "'Inter', 'Noto Sans JP', 'Noto Sans KR', 'Noto Sans SC', 'Noto Sans Symbols', sans-serif",
+        value: "'Inter', 'Noto Sans JP', 'Noto Sans Symbols', sans-serif",
         lang: ['ja', 'en'],
     },
     {
         name: 'Montserrat',
-        value: "'Montserrat', 'Noto Sans JP', 'Noto Sans KR', 'Noto Sans SC', 'Noto Sans Symbols', sans-serif",
+        value: "'Montserrat', 'Noto Sans JP', 'Noto Sans Symbols', sans-serif",
         lang: ['ja', 'en'],
     },
     {
         name: 'Open Sans',
-        value: "'Open Sans', 'Noto Sans JP', 'Noto Sans KR', 'Noto Sans SC', 'Noto Sans Symbols', sans-serif",
+        value: "'Open Sans', 'Noto Sans JP', 'Noto Sans Symbols', sans-serif",
         lang: ['ja', 'en'],
     },
     {
         name: 'Ubuntu',
-        value: "'Ubuntu', 'Noto Sans JP', 'Noto Sans KR', 'Noto Sans SC', 'Noto Sans Symbols', sans-serif",
+        value: "'Ubuntu', 'Noto Sans JP', 'Noto Sans Symbols', sans-serif",
         lang: ['ja', 'en'],
     },
     {
@@ -633,6 +633,15 @@ const FONTS = [
         lang: ['ja', 'en'],
     },
 ];
+
+// Saved settings from older versions may still contain the removed
+// 'Noto Sans KR' / 'Noto Sans SC' entries. Strip them so the saved
+// choice still matches a current FONTS entry instead of falling
+// back to the default font.
+function normalizeFontValue(fontValue) {
+    if (!fontValue || typeof fontValue !== 'string') return fontValue;
+    return fontValue.replace(/'Noto Sans (?:KR|SC)',\s*/g, '');
+}
 
 // --- Task Control ---
 
@@ -1113,6 +1122,7 @@ function applyTheme(theme) {
 }
 
 function applyFont(fontValue) {
+    fontValue = normalizeFontValue(fontValue);
     applyToBodies((body) => {
         body.style.setProperty('--font-family', fontValue);
     });
@@ -1640,7 +1650,8 @@ async function syncState() {
     // Ensure the selected font is valid for the current language, or fallback
     const currentLang = detectBrowserLanguage();
     const filteredFonts = FONTS.filter((f) => f.lang.includes(currentLang));
-    const fontToApply = filteredFonts.some((f) => f.value === state.font) ? state.font : filteredFonts[0].value;
+    const savedFont = normalizeFontValue(state.font);
+    const fontToApply = filteredFonts.some((f) => f.value === savedFont) ? savedFont : filteredFonts[0].value;
     applyFont(fontToApply);
 
     // Determine active animation type
@@ -2515,14 +2526,13 @@ function renderPauseThemePalette(paletteEl, selectedValue) {
 function updateFontSelect() {
     const fontSelect = getEl(ID_FONT_SELECT);
     if (fontSelect) {
-        const currentFont = fontSelect.value;
+        const currentFont = normalizeFontValue(fontSelect.value);
         const currentLang = getLanguage();
 
         fontSelect.replaceChildren();
         const filteredFonts = FONTS.filter((f) => f.lang.includes(currentLang));
 
         filteredFonts.forEach((f) => {
-            ensureGoogleFontLoaded(f.value);
             const opt = createEl('option');
             opt.value = f.value;
             opt.textContent = f.name === 'font-system' ? t('font-system') : f.name;

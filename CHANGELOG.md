@@ -1,5 +1,15 @@
 # Changelog
 
+## [1.51.7] - 2026-12-20
+
+### English
+
+- Removed Noto Sans KR and Noto Sans SC from every font chain and from the Google Fonts allowlist, since the users are Japanese-language only. Saved font settings that still contain those entries are normalised so the chosen font is kept instead of falling back to the default. The settings screen no longer preloads every candidate font; only the selected font is requested from Google Fonts. The README offline wording (English and Japanese) now states this accurately, and the privacy policy Google Fonts clause was narrowed to match.
+
+### 日本語
+
+- 利用者が日本語のみのため、全フォントチェーンとGoogle Fonts許可リストからNoto Sans KRとNoto Sans SCを外しました。保存済みフォント設定に残る旧文字列は正規化し、既定フォントへ巻き戻らず選択が保たれます。設定画面での候補全種の先読みをやめ、選択中のフォントだけをGoogle Fontsへ要求します。READMEのオフライン記述（日英）を実態に合わせて是正し、プライバシーポリシーのGoogle Fonts節も合わせて絞りました。
+
 ## [1.51.6] - 2026-12-20
 
 ### English

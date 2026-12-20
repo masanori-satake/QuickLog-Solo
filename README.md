@@ -1,4 +1,4 @@
-[![version](https://img.shields.io/badge/version-1.51.6-blue)](projects/app/manifest.json)
+[![version](https://img.shields.io/badge/version-1.51.7-blue)](projects/app/manifest.json)
 [![Chrome Web Store](https://img.shields.io/chrome-web-store/v/kllhfalcincleolgoepnailfjendigdh?logo=google-chrome&logoColor=white&label=Chrome%20Web%20Store)](https://chrome.google.com/webstore/detail/kllhfalcincleolgoepnailfjendigdh)
 [![License](https://img.shields.io/badge/license-MIT-green)](LICENSE)
 [![Privacy: Local by default](https://img.shields.io/badge/Privacy-Local%20by%20default-brightgreen)](https://masanori-satake.github.io/QuickLog-Solo/projects/web/privacy.html)
@@ -53,7 +53,7 @@ Data security and user privacy are foundational principles of QuickLog-Solo:
 
 QuickLog-Solo is optimized for seamless performance across Windows, macOS, ChromeOS / Chromebooks, and air-gapped network environments.
 
-- **100% Offline Capability:** Works completely without an internet connection (no external font or script dependencies).
+- **Offline Capability:** Works without an internet connection. The selected Google Font is fetched from Google Fonts when online; offline, a local system font is used instead.
 - **Responsive Layout Options:** Adjust display height (Normal, Compact, Mini) and category grid rows (2x8, 2x4) to fit compact Chromebook screens or large desktop displays.
 - **Minimal Resource Footprint:** Lightweight Vanilla JS engine ensures smooth execution even on entry-level devices.
 - **Strict Security & Minimal Permissions:** Runs with only the minimum permissions needed for work logging and requests no unnecessary extra permissions, so it fits organizational management policies (such as Chrome Enterprise) with confidence.
@@ -70,7 +70,7 @@ For automatic updates and easy installation, get QuickLog-Solo directly from the
 
 To try the latest unreleased features:
 
-1. Download the release package (`QuickLog-Solo-v1.51.6.zip`) from the [GitHub Releases](https://github.com/masanori-satake/QuickLog-Solo/releases) page and extract it.
+1. Download the release package (`QuickLog-Solo-v1.51.7.zip`) from the [GitHub Releases](https://github.com/masanori-satake/QuickLog-Solo/releases) page and extract it.
 2. Open your browser's extensions page (`chrome://extensions` or `edge://extensions`).
 3. Enable **Developer mode**.
 4. Click **Load unpacked** and select the extracted directory.
@@ -160,7 +160,7 @@ Use at your own risk, as per the MIT License.
 
 QuickLog-Solo は、Windows、macOS、ChromeOS / Chromebook、そしてネットワークから切り離された環境でも快適に動作するよう最適化されています。
 
-- **完全オフライン対応:** インターネット接続なしで完全に動作します（外部フォントやスクリプトへの依存はありません）。
+- **オフライン対応:** インターネット接続なしで動作します。選択したGoogleフォントはオンライン時にGoogle Fontsから取得し、オフライン時はローカルのシステムフォントで代替表示します。
 - **選べるレイアウト:** 表示の高さ（通常 / コンパクト / ミニ）やカテゴリ一覧のグリッド段数（2列×8段 / 2列×4段）を調整でき、小さな Chromebook の画面から大きなデスクトップ画面まで合わせられます。
 - **軽い動作:** 軽量な Vanilla JS エンジンにより、入門クラスの端末でも滑らかに動作します。
 - **厳格なセキュリティと最小権限:** 作業記録に必要な最小限の権限のみで動作し、不要な追加権限を要求しないため、組織の管理ポリシー（Chrome Enterprise など）にも安心して適合・運用できます。
@@ -177,7 +177,7 @@ QuickLog-Solo は、Windows、macOS、ChromeOS / Chromebook、そしてネット
 
 未公開の最新機能を試す場合:
 
-1. [GitHub Releases](https://github.com/masanori-satake/QuickLog-Solo/releases) ページからリリースパッケージ（`QuickLog-Solo-v1.51.6.zip`）をダウンロードし、解凍します。
+1. [GitHub Releases](https://github.com/masanori-satake/QuickLog-Solo/releases) ページからリリースパッケージ（`QuickLog-Solo-v1.51.7.zip`）をダウンロードし、解凍します。
 2. ブラウザの拡張機能ページ（`chrome://extensions` または `edge://extensions`）を開きます。
 3. **デベロッパーモード**をオンにします。
 4. **「パッケージ化されていない拡張機能を読み込む」**をクリックし、解凍したフォルダを指定します。
