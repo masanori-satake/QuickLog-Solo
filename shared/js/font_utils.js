@@ -18,14 +18,7 @@ export function ensureGoogleFontLoaded(fontValue) {
         'Noto Sans Symbols',
     ];
 
-    const multiWeightFonts = [
-        'Noto Sans JP',
-        'Roboto',
-        'Inter',
-        'Montserrat',
-        'Open Sans',
-        'Ubuntu',
-    ];
+    const multiWeightFonts = ['Noto Sans JP', 'Roboto', 'Inter', 'Montserrat', 'Open Sans', 'Ubuntu'];
 
     const promises = [];
 
