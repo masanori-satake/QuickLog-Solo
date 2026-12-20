@@ -1,5 +1,15 @@
 # Changelog
 
+## [1.51.6] - 2026-12-20
+
+### English
+
+- Added a standalone privacy policy page (`projects/web/privacy.html`, English and Japanese, last updated 2026-12-20) in the series-standard form, and pointed the README privacy badge and the canonical store-listing privacy URL at it. The policy states the actual behaviour verified against the code: IndexedDB storage by default, opt-in device sync via `chrome.storage.sync` (off by default), the encrypted Pusher relay used for settings transfer to the PWA, and Google Fonts requests from the font settings. The older summary on `policy.html`, which did not mention sync, the relay, or fonts, was corrected to match and now refers readers to the new page. No behaviour change, and no store submission for this version; registering the privacy policy URL in the stores is a separate step.
+
+### 日本語
+
+- シリーズ標準の型で、独立したプライバシーポリシーページ（`projects/web/privacy.html`、日英併記、最終更新日2026-12-20）を新設し、READMEのプライバシーバッヂとストア掲載文正本のプライバシーポリシーURLをそちらへ向けました。内容は実コードで裏を取った実態どおりで、標準ではIndexedDB保存、任意の端末間同期（`chrome.storage.sync`、初期OFF）、PWAへの設定移行で使う暗号化されたPusher中継、フォント設定時のGoogle Fonts取得を明記しています。同期・中継・フォントに触れていなかった `policy.html` の旧来の要約も実態に合わせて直し、新ページへの案内を付けました。動作の変更はなく、この版はストアへ提出しません。ストア側へのプライバシーポリシーURL登録は別途行います。
+
 ## [1.51.5] - 2026-12-15
 
 ### English
