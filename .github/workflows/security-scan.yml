@@ -12,6 +12,7 @@ on:
       - 'projects/**'
       - 'package.json'
       - 'package-lock.json'
+      - '.github/workflows/security-scan.yml'
   schedule:
     - cron: '0 0 * * 0'
   # PR コメント（/ai-fix・/ai-bump）による push 後に CI を再実行するため
@@ -29,3 +30,8 @@ permissions:
 jobs:
   security:
     uses: masanori-satake/common-workflows/.github/workflows/base-security.yml@v1
+    with:
+      # 実行時依存はゼロで、npm 依存はすべて devDependencies（テスト・開発ツール）。
+      # 成果物に同梱されない開発ツールの脆弱性で失敗させないよう合否判定から除外する
+      # （OSV-Scanner 側の既定設定と同じ扱い）。
+      audit_omit_dev: true

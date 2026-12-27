@@ -22,6 +22,8 @@ on:
       # 必須チェック Validate & Build が走るようにする
       - '.pre-commit-config.yaml'
       - 'requirements.txt'
+      # ワークフローのみの変更PRでも必須チェック Validate & Build が走るようにする
+      - '.github/workflows/**'
   # PR コメント（/ai-fix・/ai-bump）による push 後に CI を再実行するため
   workflow_dispatch:
 
